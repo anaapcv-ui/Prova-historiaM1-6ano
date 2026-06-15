@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Resumo — Egito, Núbia, China e Índia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papiro:#f4e9d0;
+  --papiro-claro:#faf2dc;
+  --papiro-escuro:#e8d9b5;
+  --tinta:#3d2817;
+  --tinta-suave:#5c3a1e;
+  --dourado:#c9a352;
+  --dourado-escuro:#9a7a30;
+  --vermelho:#a04030;
+  --vermelho-bg:#f5e0db;
+  --verde:#3a7d5c;
+  --verde-bg:#dfeae0;
+  --azul:#3a5a7d;
+  --azul-bg:#dde4ec;
+  --cinza:#7a6b55;
+  --cinza-bg:#ede4d0;
+  --postit:#fff4a3;
+  --postit-borda:#d4b834;
+  --sombra:0 2px 14px rgba(61,40,23,0.12);
+  --sombra-card:0 4px 20px rgba(61,40,23,0.15);
+  --raio:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--papiro);
+  background-image:
+    radial-gradient(ellipse at top left, rgba(201,163,82,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(160,64,48,0.06) 0%, transparent 50%);
+  font-family:'Inter',sans-serif;
+  color:var(--tinta);
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+.header{
+  background:linear-gradient(135deg,#c9a352 0%,#9a7a30 100%);
+  color:var(--tinta);
+  padding:34px 20px 28px;
+  text-align:center;
+  position:relative;
+  border-bottom:6px double var(--vermelho);
+}
+.header::before{
+  content:'𓂀  𓋹  𓊽';
+  position:absolute;
+  top:6px;left:50%;transform:translateX(-50%);
+  font-size:18px;color:var(--tinta);opacity:0.4;letter-spacing:14px;
+}
+.header h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(22px,5vw,32px);
+  font-weight:900;letter-spacing:2px;margin-bottom:6px;
+  text-shadow:0 1px 0 rgba(255,255,255,0.3);
+}
+.header .subt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,2.5vw,18px);font-style:italic;
+}
+
+/* NAV */
+.nav-secoes{
+  background:var(--papiro-claro);
+  border-bottom:2px solid var(--dourado);
+  padding:12px;
+  position:sticky;top:0;z-index:90;
+  box-shadow:var(--sombra);
+  overflow-x:auto;white-space:nowrap;
+}
+.nav-secoes button{
+  background:transparent;border:2px solid var(--dourado);
+  color:var(--tinta);
+  padding:6px 14px;margin:0 4px;border-radius:18px;
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.nav-secoes button:hover{background:var(--dourado);color:#fff;}
+.nav-secoes button.ativa{background:var(--vermelho);border-color:var(--vermelho);color:#fff;}
+
+.save-panel{
+  background:var(--papiro-claro);
+  border:2px dashed var(--dourado);
+  border-radius:var(--raio);
+  padding:12px 14px;margin:16px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  font-size:12px;
+}
+.save-panel .status{flex:1;min-width:160px;color:var(--tinta-suave);}
+.save-panel button{
+  background:var(--tinta);color:var(--papiro);
+  border:none;padding:6px 12px;border-radius:4px;
+  font-size:11px;cursor:pointer;font-weight:600;
+}
+.save-panel button.zerar{background:var(--vermelho);}
+
+.container{max-width:920px;margin:0 auto;padding:8px 16px;}
+
+.intro{
+  background:var(--papiro-claro);
+  border:1px solid var(--dourado);
+  border-left:6px solid var(--dourado);
+  padding:18px 22px;border-radius:var(--raio);
+  margin-bottom:20px;box-shadow:var(--sombra);
+}
+.intro p{font-size:14px;line-height:1.6;color:var(--tinta-suave);}
+
+/* SEÇÃO */
+.secao{
+  margin-bottom:30px;
+  scroll-margin-top:70px;
+}
+.secao-header{
+  background:linear-gradient(135deg,var(--vermelho) 0%,#8a3325 100%);
+  color:#fff;
+  padding:14px 18px;
+  border-radius:var(--raio) var(--raio) 0 0;
+  font-family:'Cinzel',serif;
+  font-size:clamp(16px,3vw,20px);
+  letter-spacing:1.5px;
+  border-bottom:4px solid var(--dourado);
+}
+
+/* CARDS */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:16px;
+  background:var(--papiro-claro);
+  padding:18px;border:1px solid var(--dourado-escuro);
+  border-radius:0 0 var(--raio) var(--raio);
+  border-top:none;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--dourado);
+  border-radius:6px;
+  padding:14px;
+  box-shadow:var(--sombra);
+  font-size:14px;line-height:1.55;
+  position:relative;
+}
+.card h4{
+  font-family:'Cinzel',serif;
+  color:var(--vermelho);
+  font-size:14px;letter-spacing:1px;
+  margin-bottom:8px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--dourado);
+}
+.card p{margin-bottom:6px;color:var(--tinta);}
+.card p:last-child{margin-bottom:0;}
+.card strong{color:var(--vermelho);font-weight:700;}
+.card em{color:var(--dourado-escuro);font-weight:600;font-style:italic;}
+.card ul{margin-left:18px;}
+.card li{margin-bottom:4px;}
+
+/* CARD destacado */
+.card.destaque{
+  background:var(--verde-bg);
+  border:2px solid var(--verde);
+}
+.card.destaque h4{color:var(--verde);border-bottom-color:var(--verde);}
+
+/* FLIP CARDS */
+.flip-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:14px;
+  background:var(--papiro-claro);
+  padding:18px;
+  border:1px solid var(--dourado-escuro);border-top:none;
+  border-radius:0 0 var(--raio) var(--raio);
+}
+.flip-card{
+  perspective:1000px;
+  height:170px;cursor:pointer;
+}
+.flip-card-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform 0.6s;
+  transform-style:preserve-3d;
+}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg);}
+.flip-card-front,.flip-card-back{
+  position:absolute;width:100%;height:100%;
+  backface-visibility:hidden;
+  border-radius:8px;
+  padding:14px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+  box-shadow:var(--sombra-card);
+}
+.flip-card-front{
+  background:linear-gradient(135deg,var(--vermelho) 0%,#8a3325 100%);
+  color:#fff;
+  border:2px solid var(--dourado);
+}
+.flip-card-front .nome{
+  font-family:'Cinzel',serif;font-size:18px;font-weight:900;
+  letter-spacing:1.5px;margin-bottom:6px;
+}
+.flip-card-front .hint{
+  font-size:11px;opacity:0.85;font-style:italic;
+}
+.flip-card-back{
+  background:var(--papiro-claro);
+  color:var(--tinta);
+  border:2px solid var(--dourado);
+  transform:rotateY(180deg);
+  font-size:13px;line-height:1.45;
+}
+.flip-card-back strong{color:var(--vermelho);}
+
+/* POST-ITS */
+.postit-row{
+  display:flex;flex-wrap:wrap;gap:14px;
+  background:var(--papiro-claro);
+  padding:18px;
+  border:1px solid var(--dourado-escuro);border-top:none;
+  border-radius:0 0 var(--raio) var(--raio);
+  justify-content:center;
+}
+.postit{
+  background:var(--postit);
+  border:1px solid var(--postit-borda);
+  border-radius:2px;
+  padding:14px;
+  width:230px;
+  box-shadow:2px 4px 10px rgba(0,0,0,0.12);
+  transform:rotate(-2deg);
+  font-size:13px;line-height:1.5;
+  color:var(--tinta);
+  position:relative;
+}
+.postit:nth-child(2n){transform:rotate(1.5deg);}
+.postit:nth-child(3n){transform:rotate(-1deg);}
+.postit::before{
+  content:'📌';position:absolute;top:-8px;left:50%;
+  transform:translateX(-50%);font-size:18px;
+}
+.postit h4{
+  font-family:'Cinzel',serif;
+  font-size:13px;color:var(--vermelho);
+  margin-bottom:6px;letter-spacing:0.5px;
+  border-bottom:1px dashed var(--vermelho);
+  padding-bottom:4px;
+}
+
+/* PEGADINHAS */
+.pegadinha{
+  background:var(--vermelho-bg);
+  border:2px solid var(--vermelho);
+  border-left:8px solid var(--vermelho);
+  border-radius:6px;
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+.pegadinha-header{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:8px;
+}
+.pegadinha-icon{font-size:20px;}
+.pegadinha-titulo{
+  font-family:'Cinzel',serif;
+  color:var(--vermelho);font-size:13px;
+  letter-spacing:1px;font-weight:700;
+}
+.pegadinha-texto{
+  font-size:14px;line-height:1.55;color:var(--tinta);
+}
+.pegadinha-texto strong{color:var(--vermelho);}
+
+.pegadinhas-container{
+  background:var(--papiro-claro);
+  padding:18px;
+  border:1px solid var(--dourado-escuro);border-top:none;
+  border-radius:0 0 var(--raio) var(--raio);
+}
+
+/* GLOSSÁRIO */
+.glossario{
+  background:var(--papiro-claro);
+  padding:18px;
+  border:1px solid var(--dourado-escuro);border-top:none;
+  border-radius:0 0 var(--raio) var(--raio);
+}
+.gloss-item{
+  background:#fff;border-left:4px solid var(--dourado);
+  padding:10px 14px;border-radius:4px;
+  margin-bottom:8px;
+  font-size:14px;line-height:1.5;
+}
+.gloss-item strong{
+  color:var(--vermelho);
+  font-family:'Cinzel',serif;letter-spacing:0.5px;
+  font-size:14px;
+}
+
+/* TIMELINE (DINASTIAS CHINESAS) */
+.timeline{
+  background:var(--papiro-claro);
+  padding:18px;
+  border:1px solid var(--dourado-escuro);border-top:none;
+  border-radius:0 0 var(--raio) var(--raio);
+}
+.timeline-item{
+  display:flex;gap:14px;
+  padding:12px 0;
+  border-bottom:1px dashed var(--dourado);
+}
+.timeline-item:last-child{border-bottom:none;}
+.timeline-marker{
+  flex-shrink:0;
+  width:60px;text-align:center;
+  font-family:'Cinzel',serif;
+  font-weight:900;color:#fff;
+  background:var(--vermelho);
+  padding:8px 4px;border-radius:6px;
+  font-size:13px;height:fit-content;
+}
+.timeline-content h5{
+  font-family:'Cinzel',serif;
+  color:var(--vermelho);font-size:14px;
+  letter-spacing:1px;margin-bottom:4px;
+}
+.timeline-content p{font-size:13px;line-height:1.55;color:var(--tinta-suave);}
+
+.input-import{display:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 RESUMO — HISTÓRIA</h1>
+  <div class="subt">Capítulos 5 e 6 — Egito, Núbia, China e Índia · 7º ano</div>
+</div>
+
+<div class="nav-secoes">
+  <button onclick="ir('egito')" class="ativa">🏛️ Egito</button>
+  <button onclick="ir('nubia')">👑 Núbia</button>
+  <button onclick="ir('china')">🐲 China</button>
+  <button onclick="ir('india')">🕉️ Índia</button>
+  <button onclick="ir('pegadinhas')">⚠️ Pegadinhas</button>
+  <button onclick="ir('glossario')">📖 Glossário</button>
+</div>
+
+<div class="save-panel">
+  <span class="status" id="saveStatus">💾 Aguardando primeiro salvamento…</span>
+  <button onclick="exportar()">📥 Exportar</button>
+  <button onclick="document.getElementById('imp').click()">📤 Importar</button>
+  <input type="file" id="imp" class="input-import" accept=".json" onchange="importar(event)">
+  <button class="zerar" onclick="zerar()">🗑️ Zerar tudo</button>
+</div>
+
+<div class="container">
+
+<div class="intro">
+  <p>Jovem aprendiz, este é o seu resumo completo de <strong>Egito, Núbia, China e Índia</strong>. Use as abas no topo para navegar. Clique nos <strong>cards roxos com nomes de divindades</strong> para virá-los e descobrir o que cada deus representa. Os <strong>post-its amarelos</strong> são dicas de prova. As <strong>caixas vermelhas</strong> mostram as pegadinhas mais comuns!</p>
+</div>
+
+<!-- ═════════════ EGITO ═════════════ -->
+<div class="secao" id="egito">
+  <div class="secao-header">🏛️ EGITO E O GRANDE NILO</div>
+  <div class="cards-grid">
+    <div class="card">
+      <h4>📍 LOCALIZAÇÃO</h4>
+      <p>O Egito antigo fica no <strong>continente africano</strong>, próximo ao Deserto do Saara.</p>
+      <p>Toda a vida acontecia perto do rio <strong>Nilo</strong>, que deságua no mar Mediterrâneo formando uma <em>foz em delta</em>.</p>
+    </div>
+    <div class="card">
+      <h4>🌊 O RIO NILO</h4>
+      <p>O Nilo era um <strong>presente divino</strong> para os egípcios.</p>
+      <p>Regime de cheias: o rio enchia de <strong>julho a setembro</strong> e depositava sedimentos férteis. Em novembro, voltava ao normal — começava a semeadura.</p>
+      <p>O ano egípcio era dividido em três períodos: <em>cheias, semeadura e colheita</em>.</p>
+    </div>
+    <div class="card">
+      <h4>👑 UNIFICAÇÃO E O FARAÓ</h4>
+      <p>Por volta de <strong>3100 a.C.</strong>, o <strong>Alto Egito</strong> dominou o <strong>Baixo Egito</strong>.</p>
+      <p>Primeiro faraó: <strong>Menés</strong>, que usou a "dupla coroa".</p>
+      <p>O faraó era considerado a personificação dos deuses na Terra.</p>
+    </div>
+    <div class="card destaque">
+      <h4>⚖️ TEOCRACIA</h4>
+      <p><strong>Teo</strong> = divino + <strong>cracia</strong> = poder</p>
+      <p>Forma de governo ligada à religião. No Egito, o faraó era líder político <strong>E</strong> religioso ao mesmo tempo.</p>
+    </div>
+  </div>
+</div>
+
+<div class="secao">
+  <div class="secao-header">👥 SOCIEDADE EGÍPCIA — Da elite aos camponeses</div>
+  <div class="cards-grid">
+    <div class="card">
+      <h4>🔺 PIRÂMIDE SOCIAL</h4>
+      <p>Sociedade <strong>hierarquizada</strong> e <strong>hereditária</strong> — sem mobilidade social.</p>
+      <p>Quem nascia em uma camada, ali permanecia. E seus filhos também.</p>
+    </div>
+    <div class="card">
+      <h4>👑 A ELITE</h4>
+      <ul>
+        <li><strong>Faraó</strong> e família real</li>
+        <li><strong>Nobres</strong> (cargos hereditários)</li>
+        <li><strong>Sacerdotes</strong> (cerimônias religiosas)</li>
+        <li><strong>Tjati / vizir</strong> (chefe da administração)</li>
+        <li><strong>Escribas</strong> (sabiam ler e escrever)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚔️ INTERMEDIÁRIOS</h4>
+      <ul>
+        <li><strong>Soldados</strong> (podiam enriquecer em guerras)</li>
+        <li><strong>Comerciantes</strong> (interno e externo)</li>
+        <li><strong>Artesãos</strong> (carpinteiros, escultores, joalheiros)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🌾 OS TRABALHADORES</h4>
+      <p><strong>Camponeses (felás)</strong>: maioria da população, eram <strong>livres</strong>, mas pagavam impostos pesados ao faraó.</p>
+      <p><strong>Escravos</strong>: prisioneiros de guerra; trabalhavam em minas, pedreiras e serviços domésticos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="secao">
+  <div class="secao-header">🛐 RELIGIÃO EGÍPCIA — Deuses, mumificação e o além</div>
+  <div class="cards-grid">
+    <div class="card destaque">
+      <h4>🌟 POLITEÍSMO + ANTROPOZOOMORFISMO</h4>
+      <p><strong>Politeísmo</strong>: crença em vários deuses.</p>
+      <p><strong>Antropozoomorfismo</strong>: deuses com forma <em>humana E animal</em> (antropo = humano + zoo = animal + morfo = forma).</p>
+    </div>
+    <div class="card">
+      <h4>📜 LIVRO DOS MORTOS</h4>
+      <p>Rolo de <strong>papiro</strong> colocado junto ao corpo mumificado.</p>
+      <p>Servia como <strong>guia para a alma</strong> no mundo dos mortos.</p>
+    </div>
+    <div class="card">
+      <h4>⚖️ JULGAMENTO DA ALMA</h4>
+      <p>Anúbis levava o espírito para uma <strong>balança</strong>: de um lado o coração, do outro a <em>pluma da deusa Maat</em>.</p>
+      <p>Se o coração pesasse mais → era devorado por <strong>Ammit</strong> (monstro)!</p>
+    </div>
+    <div class="card">
+      <h4>🧴 MUMIFICAÇÃO</h4>
+      <p>1. Retirar órgãos<br>
+      2. Cobrir com <strong>natrão</strong> (sal) para desidratar<br>
+      3. Envolver com faixas de linho</p>
+      <p>Para os ricos: perfumes, óleos e processos elaborados.</p>
+    </div>
+  </div>
+  <div class="flip-grid" style="margin-top:14px;">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">OSÍRIS</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          Deus do <strong>mundo dos mortos</strong>. Foi assassinado por seu irmão Seth e devolvido à vida por sua esposa Ísis.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">ÍSIS</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          Esposa de Osíris e mãe de Hórus. Trouxe Osíris de volta à vida após Seth tê-lo despedaçado.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">HÓRUS</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          Filho de Osíris e Ísis, com <strong>cabeça de falcão</strong>. Todos os faraós descendiam dele.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">ANÚBIS</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          Deus com <strong>cabeça de chacal</strong>. Conduzia as almas dos mortos para o julgamento.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="postit-row">
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>A palavra <strong>Antropozoomorfismo</strong> é grande mas cai muito! Decore: "humano + animal + forma".</p>
+    </div>
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>A <strong>Pedra de Roseta</strong> foi descoberta por soldados de Napoleão em 1799. Permitiu decifrar os hieróglifos em 1822, por <em>Champollion</em>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ NÚBIA ═════════════ -->
+<div class="secao" id="nubia">
+  <div class="secao-header">👑 NÚBIA — A TERRA DO OURO</div>
+  <div class="cards-grid">
+    <div class="card destaque">
+      <h4>💰 O NOME "NÚBIA"</h4>
+      <p>Significa <strong>"terra do ouro"</strong>!</p>
+      <p>Era uma região riquíssima em ouro, cobre, ferro e pedras preciosas: ametista, turquesa, granito, berilo e rubi.</p>
+    </div>
+    <div class="card">
+      <h4>📍 LOCALIZAÇÃO</h4>
+      <p>Ficava na região do <strong>atual Sudão</strong>, ao sul do Egito.</p>
+      <p>Também dependia do <strong>rio Nilo</strong> para a agricultura e a pecuária.</p>
+    </div>
+    <div class="card">
+      <h4>🌾 ECONOMIA</h4>
+      <p><strong>Agricultura</strong>: trigo, cevada, pepino, melão, sorgo.</p>
+      <p><strong>Pecuária</strong>: cavalos, ovelhas, jumentos, cabras.</p>
+      <p><strong>Mineração e artesanato</strong>: ouro, metais, madeira e cerâmica.</p>
+    </div>
+    <div class="card">
+      <h4>🔗 RELAÇÃO COM O EGITO</h4>
+      <p>Por volta de <strong>2600 a.C.</strong>, o Egito ocupou a Núbia (riquezas + localização estratégica).</p>
+      <p>Em 1750 a.C., os <em>hicsos</em> invadiram o Egito → Egito perdeu a Núbia.</p>
+      <p>Houve trocas culturais (deuses, pirâmides, hieróglifos).</p>
+    </div>
+    <div class="card destaque">
+      <h4>⚠️ ESCRAVIDÃO DIFERENTE</h4>
+      <p>Os escravizados na Núbia <strong>podiam se integrar à sociedade</strong> e até alcançar cargos importantes na política.</p>
+      <p>Diferente de outras civilizações antigas — mas isso não significa que não havia desigualdade social.</p>
+    </div>
+    <div class="card">
+      <h4>👑 REINO DE KUSH</h4>
+      <p>Reino formado pelos <em>cuxitas</em> dentro da Núbia.</p>
+      <p>Capitais: Kerma → Napata → <strong>Méroe</strong> (perto do Mar Vermelho, facilitando comércio).</p>
+    </div>
+    <div class="card">
+      <h4>🌑 FARAÓS NEGROS</h4>
+      <p>Entre os séculos <strong>VIII e VII a.C.</strong>, os cuxitas conquistaram o Egito!</p>
+      <p>Fundaram a <strong>XXV dinastia egípcia</strong> — a dinastia dos faraós negros.</p>
+      <p>Foram expulsos pelo povo guerreiro da <em>Assíria</em>.</p>
+    </div>
+    <div class="card">
+      <h4>♀️ AS CANDACES</h4>
+      <p>Eram as <strong>rainhas-mães</strong>, matriarcas da realeza núbia.</p>
+      <p>Ocupavam cargos administrativos, militares, religiosos.</p>
+      <p>Mostravam poder usando joias e adornos.</p>
+    </div>
+    <div class="card">
+      <h4>✝️ REINO DE AXUM</h4>
+      <p>Surgiu no século I d.C. na atual <strong>Etiópia</strong>.</p>
+      <p>Em 335 d.C., os axumitas invadiram Méroe → fim do Reino de Kush.</p>
+      <p>No séc. IV, o rei Ezana se converteu ao <strong>cristianismo</strong> → Axum virou império cristão.</p>
+    </div>
+  </div>
+  <div class="postit-row">
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>Linha de sucessão núbia <strong>não era hereditária pelo filho mais velho</strong>! Passava pelos irmãos do monarca, e o novo rei precisava ir ao <em>templo do deus Amon</em> para ser consagrado.</p>
+    </div>
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>As <strong>sacerdotisas núbias</strong> não podiam se casar — eram consideradas "esposas do deus Amon".</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ CHINA ═════════════ -->
+<div class="secao" id="china">
+  <div class="secao-header">🐲 CHINA ANTIGA — Rios, dinastias e invenções</div>
+  <div class="cards-grid">
+    <div class="card destaque">
+      <h4>🌊 OS TRÊS RIOS</h4>
+      <p><strong>Huang Ho</strong> = rio <em>Amarelo</em></p>
+      <p><strong>Yang-tsé</strong> = rio <em>Azul</em></p>
+      <p><strong>Si-kiang</strong> = rio <em>Vermelho</em></p>
+      <p>A civilização chinesa se desenvolveu às margens deles.</p>
+    </div>
+    <div class="card">
+      <h4>🐎 ORIGEM</h4>
+      <p>Os chineses consideravam <strong>civilizadas</strong> as pessoas que falavam o idioma chinês, se fixavam num lugar e seguiam leis.</p>
+      <p>Os nômades e quem não dominava a língua eram vistos como <em>bárbaros</em>.</p>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-marker">XIA</div>
+      <div class="timeline-content">
+        <h5>PRIMEIRA DINASTIA</h5>
+        <p>Poucos registros históricos. Criavam cavalos e produziam vinhos.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker">SHANG</div>
+      <div class="timeline-content">
+        <h5>CIDADES-ESTADO</h5>
+        <p>Organização em cidades-Estado. Praticavam agricultura, caçavam e criavam animais.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker">ZHOU</div>
+      <div class="timeline-content">
+        <h5>OS SETE PRINCIPADOS</h5>
+        <p>Governantes distribuíam terras a famílias nobres. Território dividido em sete principados que entraram em conflito.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker">QIN</div>
+      <div class="timeline-content">
+        <h5>O PRIMEIRO IMPERADOR</h5>
+        <p>Qin Shi Huang Di se autoproclamou imperador, diminuiu o poder dos nobres e iniciou a <strong>Muralha da China</strong> (para conter os povos do norte).</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker">HAN</div>
+      <div class="timeline-content">
+        <h5>CONFÚCIO COMO DOUTRINA</h5>
+        <p>Adotou as ideias de <strong>Confúcio</strong> como doutrina oficial. Incentivou artes e filosofia. Funcionários públicos contratados.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cards-grid" style="margin-top:14px;">
+    <div class="card destaque">
+      <h4>🧙 CONFÚCIO (551 a.C. - 479 a.C.)</h4>
+      <p>O filósofo chinês mais famoso. Suas palavras eram filosofia <em>E</em> religião (confucionismo).</p>
+      <p>Pregava: harmonia do mundo vem da <strong>família</strong>, liderada pelos governantes. Para a perfeição: sinceridade, moderação, justiça, fidelidade.</p>
+      <p>⚠️ Para Confúcio: <strong>não existem deuses</strong>!</p>
+    </div>
+    <div class="card">
+      <h4>👥 SOCIEDADE EM CLASSES</h4>
+      <ol style="margin-left:18px;">
+        <li><strong>Imperador</strong> ("filho do céu") e família</li>
+        <li><strong>Letrados</strong> (estudavam)</li>
+        <li><strong>Camponeses</strong> (alimentos)</li>
+        <li><strong>Artesãos</strong></li>
+        <li><strong>Comerciantes</strong> (menos valorizados)</li>
+      </ol>
+      <p>Educação era valorizada (escolas públicas), mas mulheres não podiam estudar na Dinastia Han.</p>
+    </div>
+    <div class="card">
+      <h4>💡 INVENÇÕES CHINESAS</h4>
+      <p>• Pólvora<br>
+      • Bússola<br>
+      • Papel (deste livro!)<br>
+      • Sismógrafo<br>
+      • Dominó<br>
+      • Sorvete<br>
+      • <strong>Acupuntura</strong> (agulhas para equilíbrio)<br>
+      • <strong>Ábaco</strong> (suanpan)</p>
+    </div>
+    <div class="card">
+      <h4>🥋 TAI CHI CHUAN</h4>
+      <p>Arte marcial chinesa que promove o equilíbrio entre <strong>corpo e mente</strong>.</p>
+      <p>Praticada até hoje no mundo todo.</p>
+    </div>
+    <div class="card">
+      <h4>🥢 HASHI (kuàizi)</h4>
+      <p>Talheres chineses tradicionais.</p>
+      <p>Lenda: surgiu quando um rapaz usou gravetos para não se queimar com comida quente.</p>
+    </div>
+    <div class="card">
+      <h4>🐪 ROTA DA SEDA</h4>
+      <p>Rota comercial que ligava o <strong>Extremo Oriente</strong> (China) ao <strong>continente europeu</strong>, passando pela Ásia do Sul.</p>
+      <p>Trocas <em>comerciais</em> E <em>culturais</em>!</p>
+    </div>
+  </div>
+  <div class="postit-row">
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>Para decorar a ordem das dinastias chinesas: <strong>"X-eu Sh-em Zho-rro Qui-n Han"</strong> (Xia, Shang, Zhou, Qin, Han).</p>
+    </div>
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>O imperador chinês era chamado de <strong>"filho do céu"</strong>, mas precisava do <em>apoio da nobreza</em> para se manter no poder.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ ÍNDIA ═════════════ -->
+<div class="secao" id="india">
+  <div class="secao-header">🕉️ ÍNDIA ANTIGA — Castas, hinduísmo e budismo</div>
+  <div class="cards-grid">
+    <div class="card">
+      <h4>📍 LOCALIZAÇÃO</h4>
+      <p>Civilização nascida no <strong>vale do rio Indo</strong> há cerca de 7 mil anos.</p>
+      <p>Cidades-Estado: <strong>Harappa</strong> e <strong>Mohenjo-Daro</strong> (aprox. 2500 a.C.).</p>
+    </div>
+    <div class="card">
+      <h4>🏛️ FORMAÇÃO DA CIVILIZAÇÃO</h4>
+      <p>Entre 1800 a.C. e 1500 a.C., os <em>arianos</em> se juntaram aos nativos.</p>
+      <p>Formaram uma civilização dedicada ao <strong>trabalho no campo</strong>, dividida em castas.</p>
+    </div>
+    <div class="card destaque">
+      <h4>🏷️ SISTEMA DE CASTAS</h4>
+      <p>Divisão rígida da sociedade, baseada nos <strong>Vedas</strong> (livros sagrados em sânscrito).</p>
+      <p>Associado à crença da <strong>reencarnação</strong>: a casta em que se nascia era resultado das vidas passadas.</p>
+      <p>⚠️ <strong>Ninguém podia mudar de casta!</strong></p>
+    </div>
+    <div class="card">
+      <h4>📊 AS 4 CASTAS + DALITS</h4>
+      <ol style="margin-left:18px;">
+        <li><strong>Brâmanes</strong> — sacerdotes</li>
+        <li><strong>Xátrias</strong> — nobres guerreiros</li>
+        <li><strong>Vaixás</strong> — agricultores, artesãos, comerciantes</li>
+        <li><strong>Sudras</strong> — trabalhadores servis</li>
+      </ol>
+      <p>+ <strong>Dalits (intocáveis)</strong>: ficavam <em>fora</em> do sistema. Sem direitos, faziam serviços impuros (limpeza de esgotos).</p>
+    </div>
+    <div class="card">
+      <h4>⚖️ CASTAS HOJE</h4>
+      <p>O sistema de castas é <strong>proibido por lei</strong> na Índia atual.</p>
+      <p>Mas na prática, ainda existe muito preconceito e desigualdade.</p>
+    </div>
+  </div>
+  <div class="secao-header" style="margin-top:24px;">🛐 RELIGIÕES INDIANAS</div>
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">BRAHMA</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          O <strong>CRIADOR</strong> do Universo na trindade hindu.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">VISHNU</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          O <strong>CONSERVADOR</strong> do Universo. Mantém o equilíbrio.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="nome">SHIVA</div>
+          <div class="hint">(clique para virar)</div>
+        </div>
+        <div class="flip-card-back">
+          O <strong>DESTRUIDOR</strong> do Universo. Destrói para que tudo renasça.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cards-grid" style="margin-top:14px;">
+    <div class="card">
+      <h4>🕉️ HINDUÍSMO</h4>
+      <p>Religião da maioria dos indianos.</p>
+      <p>Acreditam em <strong>carma</strong> (resultado das ações em vidas anteriores).</p>
+      <p>Para se libertar: aceitar sofrimento, fazer orações, meditar.</p>
+    </div>
+    <div class="card">
+      <h4>🐄 SAGRADOS PARA OS HINDUS</h4>
+      <p><strong>Vaca</strong>: leite e urina usados em rituais.</p>
+      <p><strong>Rio Ganges</strong>: águas sagradas (mesmo poluídas). Indianos tomam banho e fazem rituais ali.</p>
+    </div>
+    <div class="card destaque">
+      <h4>☸️ BUDISMO</h4>
+      <p>Fundado por <strong>Sidarta Gautama</strong> (o Buda) no século <strong>VI a.C.</strong></p>
+      <p>Príncipe que renunciou ao trono para buscar soluções para o sofrimento humano.</p>
+      <p>⚠️ Nasceu na <strong>Índia</strong>, mas é muito praticado na <strong>China</strong>!</p>
+    </div>
+    <div class="card">
+      <h4>🌟 NIRVANA</h4>
+      <p>Estado de <strong>paz, pureza e libertação</strong> no budismo.</p>
+      <p>Para os budistas, é possível reencarnar várias vezes.</p>
+      <p>A <strong>meditação</strong> é necessária para alcançá-lo.</p>
+    </div>
+    <div class="card destaque">
+      <h4>⚡ BUDISMO ≠ HINDUÍSMO</h4>
+      <p>O budismo <strong>ROMPE</strong> com a tradição das castas: para os budistas, TODAS as pessoas podem se libertar das angústias, inclusive das castas inferiores.</p>
+    </div>
+  </div>
+  <div class="postit-row">
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>Decore: <strong>B-V-S</strong> da trindade hindu. <em>Brahma cria, Vishnu mantém, Shiva destrói.</em></p>
+    </div>
+    <div class="postit">
+      <h4>💡 DICA DE PROVA</h4>
+      <p>Decore: <strong>B-X-V-S</strong> das castas. <em>Brâmanes, Xátrias, Vaixás, Sudras</em> (+ Dalits fora).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ PEGADINHAS ═════════════ -->
+<div class="secao" id="pegadinhas">
+  <div class="secao-header">⚠️ PEGADINHAS QUE CAEM NA PROVA</div>
+  <div class="pegadinhas-container">
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 1</div>
+      </div>
+      <div class="pegadinha-texto"><strong>Egito é na ÁFRICA</strong>, não na Ásia ou no Oriente Médio. Mesmo sendo próximo da Ásia, o continente é africano.</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 2</div>
+      </div>
+      <div class="pegadinha-texto"><strong>Camponeses (felás) NÃO eram escravos</strong> — eram livres, formavam a maior parte da população. Apenas pagavam impostos pesados.</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 3</div>
+      </div>
+      <div class="pegadinha-texto"><strong>Núbia ≠ Egito</strong>. São civilizações DIFERENTES (Núbia ficava no atual Sudão). Tinham contato, mas povos distintos.</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 4</div>
+      </div>
+      <div class="pegadinha-texto">Os <strong>FARAÓS NEGROS</strong> eram líderes da Núbia (Reino de Kush), não do Egito. Eles conquistaram o Egito e fundaram a <strong>XXV dinastia</strong>.</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 5</div>
+      </div>
+      <div class="pegadinha-texto">Na Núbia, <strong>escravizados PODIAM se integrar</strong> à sociedade e alcançar cargos importantes — diferente de outras civilizações antigas.</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 6</div>
+      </div>
+      <div class="pegadinha-texto">A <strong>Muralha da China</strong> foi construída para conter invasões dos povos do <strong>NORTE</strong>. Começou na Dinastia <strong>Qin</strong>.</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 7</div>
+      </div>
+      <div class="pegadinha-texto">Sistema de castas indiano: 4 castas principais + os <strong>DALITS (intocáveis)</strong> que ficam de fora. <em>Não esqueça dos dalits!</em></div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 8</div>
+      </div>
+      <div class="pegadinha-texto">O <strong>BUDISMO nasceu na ÍNDIA</strong> (com Sidarta Gautama, séc. VI a.C.), mas é muito praticado na <strong>China</strong>. Cuidado!</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 9</div>
+      </div>
+      <div class="pegadinha-texto"><strong>ANTROPOZOOMORFISMO</strong> = deuses com forma humana E animal. NÃO confunda com politeísmo (que é a crença em vários deuses).</div>
+    </div>
+    <div class="pegadinha">
+      <div class="pegadinha-header">
+        <div class="pegadinha-icon">🚨</div>
+        <div class="pegadinha-titulo">PEGADINHA 10</div>
+      </div>
+      <div class="pegadinha-texto">As <strong>CANDACES</strong> eram as RAINHAS-MÃES da Núbia. Não confundir com rainhas comuns — eram matriarcas com poder político real.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ GLOSSÁRIO ═════════════ -->
+<div class="secao" id="glossario">
+  <div class="secao-header">📖 GLOSSÁRIO ESSENCIAL</div>
+  <div class="glossario">
+    <div class="gloss-item"><strong>Antropozoomorfismo</strong> — Representação dos deuses com forma humana E animal (antropo = humano + zoo = animal + morfo = forma).</div>
+    <div class="gloss-item"><strong>Brâmanes</strong> — A casta mais alta da Índia: os sacerdotes.</div>
+    <div class="gloss-item"><strong>Candaces</strong> — Rainhas-mães da Núbia, matriarcas da realeza.</div>
+    <div class="gloss-item"><strong>Carma</strong> — Resultado das ações de uma pessoa em vidas anteriores (hinduísmo).</div>
+    <div class="gloss-item"><strong>Castas</strong> — Sistema de divisão social rígido da Índia antiga, baseado nos Vedas e na crença da reencarnação.</div>
+    <div class="gloss-item"><strong>Clã</strong> — Conjunto de pessoas que descendem de ancestrais comuns.</div>
+    <div class="gloss-item"><strong>Confucionismo</strong> — Filosofia e religião baseada nas ideias de Confúcio.</div>
+    <div class="gloss-item"><strong>Cuxitas</strong> — Povo que formou o Reino de Kush dentro da Núbia.</div>
+    <div class="gloss-item"><strong>Dalits</strong> — Os "intocáveis" da Índia, considerados muito inferiores e excluídos do sistema de castas.</div>
+    <div class="gloss-item"><strong>Delta</strong> — Acúmulo de terra em formato triangular formado na foz de alguns rios.</div>
+    <div class="gloss-item"><strong>Dinastia</strong> — Período em que governantes de uma mesma família permaneceram no poder.</div>
+    <div class="gloss-item"><strong>Escribas</strong> — Funcionários egípcios que sabiam ler e escrever; faziam registros do governo.</div>
+    <div class="gloss-item"><strong>Faraó</strong> — Rei do Egito antigo, considerado a personificação dos deuses na Terra.</div>
+    <div class="gloss-item"><strong>Faraós negros</strong> — Líderes da Núbia que conquistaram o Egito e fundaram a XXV dinastia.</div>
+    <div class="gloss-item"><strong>Felás</strong> — Camponeses egípcios. Eram livres, mas pagavam impostos altos ao faraó.</div>
+    <div class="gloss-item"><strong>Hashi (kuàizi)</strong> — Talheres chineses tradicionais.</div>
+    <div class="gloss-item"><strong>Mumificação</strong> — Processo egípcio de preservação dos corpos para a vida após a morte.</div>
+    <div class="gloss-item"><strong>Nirvana</strong> — Estado de paz, pureza e libertação total no budismo.</div>
+    <div class="gloss-item"><strong>Nomarca</strong> — Líder de uma província (nomarquia) no Egito antigo.</div>
+    <div class="gloss-item"><strong>Politeísmo</strong> — Crença em vários deuses ao mesmo tempo.</div>
+    <div class="gloss-item"><strong>Rota da Seda</strong> — Caminho comercial que ligava o Extremo Oriente ao continente europeu.</div>
+    <div class="gloss-item"><strong>Sudras</strong> — Casta inferior da Índia: trabalhadores servis.</div>
+    <div class="gloss-item"><strong>Suanpan</strong> — Nome chinês para o ábaco, antigo instrumento de cálculo.</div>
+    <div class="gloss-item"><strong>Tai chi chuan</strong> — Arte marcial chinesa que equilibra corpo e mente.</div>
+    <div class="gloss-item"><strong>Teocracia</strong> — Forma de governo ligada à religião (teo = divino + cracia = poder).</div>
+    <div class="gloss-item"><strong>Tjati (vizir)</strong> — Chefe da administração e da justiça no Egito, auxiliar do faraó.</div>
+    <div class="gloss-item"><strong>Unesco</strong> — Organização das Nações Unidas para a Educação, a Ciência e a Cultura.</div>
+    <div class="gloss-item"><strong>Vaixás</strong> — Casta indiana de agricultores, artesãos e comerciantes.</div>
+    <div class="gloss-item"><strong>Vedas</strong> — Livros sagrados dos indianos, escritos em sânscrito.</div>
+    <div class="gloss-item"><strong>Xátrias</strong> — Casta indiana dos nobres guerreiros.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'historia_cap5_6_resumo_v1';
+
+let estado = {
+  ultimaSecao: 'egito',
+  ultimoSave: null
+};
+
+function carregar() {
+  try {
+    const d = localStorage.getItem(STORAGE_KEY);
+    if (d) estado = JSON.parse(d);
+  } catch(e) {}
+}
+
+function salvar() {
+  estado.ultimoSave = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  atualizarStatus();
+}
+
+function atualizarStatus() {
+  const el = document.getElementById('saveStatus');
+  if (estado.ultimoSave) {
+    const d = new Date(estado.ultimoSave);
+    el.textContent = `💾 Salvo em ${d.toLocaleString('pt-BR')}`;
+  }
+}
+
+function ir(secao) {
+  estado.ultimaSecao = secao;
+  salvar();
+  document.querySelectorAll('.nav-secoes button').forEach(b => b.classList.remove('ativa'));
+  event.target.classList.add('ativa');
+  const el = document.getElementById(secao);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function exportar() {
+  const blob = new Blob([JSON.stringify(estado, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `resumo_historia_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importar(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      estado = JSON.parse(e.target.result);
+      salvar();
+      alert('✅ Importado!');
+    } catch(err) { alert('❌ Arquivo inválido'); }
+  };
+  r.readAsText(file);
+}
+
+function zerar() {
+  if (confirm('Zerar progresso de leitura?')) {
+    estado = {ultimaSecao:'egito', ultimoSave:null};
+    localStorage.removeItem(STORAGE_KEY);
+    atualizarStatus();
+  }
+}
+
+carregar();
+atualizarStatus();
+</script>
+</body>
+</html>

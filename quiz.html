@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Quiz — Egito, Núbia, China e Índia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papiro:#f4e9d0;
+  --papiro-claro:#faf2dc;
+  --papiro-escuro:#e8d9b5;
+  --tinta:#3d2817;
+  --tinta-suave:#5c3a1e;
+  --dourado:#c9a352;
+  --dourado-escuro:#9a7a30;
+  --vermelho:#a04030;
+  --vermelho-bg:#f5e0db;
+  --verde:#3a7d5c;
+  --verde-bg:#dfeae0;
+  --azul:#3a5a7d;
+  --azul-bg:#dde4ec;
+  --cinza:#7a6b55;
+  --cinza-bg:#ede4d0;
+  --cinza-erro:#888;
+  --sombra:0 2px 14px rgba(61,40,23,0.12);
+  --sombra-card:0 4px 20px rgba(61,40,23,0.15);
+  --raio:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--papiro);
+  background-image:
+    radial-gradient(ellipse at top left, rgba(201,163,82,0.08) 0%, transparent 50%);
+  font-family:'Inter',sans-serif;
+  color:var(--tinta);
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+.header{
+  background:linear-gradient(135deg,#9a7a30 0%,#7a5e20 100%);
+  color:#f4e9d0;
+  padding:30px 20px 26px;
+  text-align:center;
+  position:relative;
+  border-bottom:6px double var(--vermelho);
+}
+.header h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(20px,4.5vw,30px);
+  font-weight:900;letter-spacing:2px;margin-bottom:6px;
+}
+.header .subt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(14px,2.5vw,17px);font-style:italic;opacity:0.95;
+}
+
+/* Barra do CÓDIGO (aparece após envio) */
+.barra-codigo{
+  display:none;
+  background:var(--verde);color:#fff;
+  padding:14px 16px;text-align:center;
+  font-family:'Cinzel',serif;font-size:16px;
+  letter-spacing:2px;
+  border-bottom:4px solid #2c5d44;
+  position:sticky;top:0;z-index:99;
+  box-shadow:var(--sombra);
+}
+.barra-codigo.show{display:block;}
+.barra-codigo .codigo{
+  font-size:22px;font-weight:900;letter-spacing:4px;
+  background:#fff;color:var(--vermelho);
+  padding:6px 14px;border-radius:6px;display:inline-block;margin-left:8px;
+}
+
+.progress-container{
+  background:var(--papiro-claro);
+  border-bottom:2px solid var(--dourado);
+  padding:14px 20px;
+  position:sticky;top:0;z-index:90;
+  box-shadow:var(--sombra);
+}
+.progress-info{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;font-size:13px;font-weight:600;color:var(--tinta-suave);
+  font-family:'Cinzel',serif;letter-spacing:1px;
+}
+.progress-bar{
+  height:10px;background:var(--papiro-escuro);
+  border-radius:5px;overflow:hidden;
+  border:1px solid var(--dourado-escuro);
+}
+.progress-fill{
+  height:100%;border-radius:5px;transition:width 0.5s ease;
+  background:linear-gradient(90deg,var(--dourado),#e2c070);
+  width:0%;
+}
+
+.save-panel{
+  background:var(--papiro-claro);
+  border:2px dashed var(--dourado);
+  border-radius:var(--raio);
+  padding:12px 14px;margin:16px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  font-size:12px;
+}
+.save-panel .status{flex:1;min-width:160px;color:var(--tinta-suave);}
+.save-panel button{
+  background:var(--tinta);color:var(--papiro);
+  border:none;padding:6px 12px;border-radius:4px;
+  font-size:11px;cursor:pointer;font-weight:600;
+}
+.save-panel button:hover{background:var(--vermelho);}
+.save-panel button.zerar{background:var(--vermelho);}
+
+.container{max-width:820px;margin:0 auto;padding:8px 16px;}
+
+.intro{
+  background:var(--papiro-claro);
+  border:1px solid var(--dourado);
+  border-left:6px solid var(--dourado);
+  padding:18px 22px;border-radius:var(--raio);
+  margin-bottom:20px;box-shadow:var(--sombra);
+}
+.intro h2{
+  font-family:'Cinzel',serif;
+  color:var(--tinta);font-size:18px;margin-bottom:8px;letter-spacing:1px;
+}
+.intro p{font-size:14px;line-height:1.6;color:var(--tinta-suave);margin-bottom:6px;}
+.intro ul{margin:8px 0 0 20px;font-size:13px;color:var(--tinta-suave);}
+.intro li{margin-bottom:4px;}
+
+.questao{
+  background:var(--papiro-claro);
+  border:1px solid var(--dourado-escuro);
+  border-radius:var(--raio);
+  margin-bottom:16px;
+  padding:18px 20px;
+  box-shadow:var(--sombra-card);
+  position:relative;
+}
+.questao::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--dourado),var(--vermelho));
+}
+.questao-num{
+  display:inline-block;
+  background:var(--vermelho);color:#fff;
+  font-family:'Cinzel',serif;font-weight:900;font-size:13px;
+  padding:4px 10px;border-radius:14px;letter-spacing:1px;
+  margin-bottom:10px;
+}
+.questao-texto{
+  font-size:15px;line-height:1.6;color:var(--tinta);
+  margin-bottom:14px;font-weight:500;
+}
+.alternativas{display:flex;flex-direction:column;gap:8px;}
+.alt{
+  background:#fff;
+  border:2px solid var(--cinza-bg);
+  border-radius:5px;
+  padding:10px 14px;cursor:pointer;
+  font-size:14px;color:var(--tinta);
+  transition:all 0.2s;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.alt:hover{border-color:var(--dourado);background:var(--papiro-claro);}
+.alt input{margin-top:3px;cursor:pointer;}
+.alt.selecionada{background:var(--azul-bg);border-color:var(--azul);}
+.alt.correta{background:var(--verde-bg);border-color:var(--verde);}
+.alt.errada{background:#eee;border-color:#aaa;color:#666;}
+.alt.minha-errada{background:#fce8e8;border-color:var(--vermelho);}
+.alt .letra{font-weight:700;color:var(--vermelho);}
+
+/* Explicação no gabarito */
+.explicacao{
+  display:none;
+  margin-top:10px;padding:10px 12px;
+  background:#fff;border-left:4px solid var(--dourado);border-radius:4px;
+  font-size:13px;line-height:1.5;color:var(--tinta-suave);
+}
+.explicacao.show{display:block;}
+.explicacao strong{color:var(--vermelho);}
+
+/* Submit area */
+.submit-area{
+  background:var(--papiro-claro);
+  border:2px solid var(--dourado);
+  border-radius:var(--raio);
+  padding:20px;margin:20px 0;text-align:center;
+}
+.submit-area .info{
+  font-size:13px;color:var(--tinta-suave);margin-bottom:12px;
+}
+.btn-enviar{
+  background:var(--vermelho);color:#fff;
+  border:none;padding:14px 36px;border-radius:6px;
+  font-family:'Cinzel',serif;font-weight:700;font-size:16px;
+  letter-spacing:2px;cursor:pointer;
+  box-shadow:0 4px 12px rgba(160,64,48,0.4);
+  transition:all 0.2s;
+}
+.btn-enviar:hover:not(:disabled){background:#8a3325;transform:translateY(-2px);}
+.btn-enviar:disabled{background:var(--cinza);cursor:not-allowed;opacity:0.6;box-shadow:none;}
+
+/* Tela de código */
+.tela-codigo{
+  display:none;
+  background:var(--papiro-claro);
+  border:3px solid var(--dourado);
+  border-radius:var(--raio);
+  padding:24px 20px;margin:20px 0;
+  box-shadow:var(--sombra-card);
+}
+.tela-codigo.show{display:block;}
+.tela-codigo h3{
+  font-family:'Cinzel',serif;
+  font-size:20px;color:var(--vermelho);
+  text-align:center;margin-bottom:14px;letter-spacing:1px;
+}
+.tela-codigo .codigo-display{
+  background:#fff;border:2px dashed var(--dourado);
+  padding:18px;border-radius:6px;text-align:center;margin-bottom:14px;
+}
+.tela-codigo .codigo-display .code{
+  font-family:'Cinzel',serif;
+  font-size:32px;font-weight:900;letter-spacing:6px;
+  color:var(--vermelho);
+}
+.tela-codigo .codigo-display .label{
+  font-size:11px;color:var(--cinza);letter-spacing:1.5px;
+  text-transform:uppercase;margin-top:4px;
+}
+.tela-codigo .instrucao{
+  font-size:14px;color:var(--tinta-suave);text-align:center;
+  line-height:1.6;margin-bottom:14px;
+}
+.tela-codigo .input-codigo{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+.tela-codigo input{
+  padding:10px 14px;border:2px solid var(--dourado);border-radius:6px;
+  font-family:'Cinzel',serif;font-size:16px;letter-spacing:3px;text-align:center;
+  width:200px;text-transform:uppercase;
+}
+.tela-codigo button{
+  background:var(--vermelho);color:#fff;
+  border:none;padding:10px 20px;border-radius:6px;
+  font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.tela-codigo button:hover{background:#8a3325;}
+
+/* Resultado final */
+.resultado{
+  display:none;
+  background:linear-gradient(135deg,var(--verde) 0%,#2c5d44 100%);
+  color:#fff;
+  border-radius:var(--raio);
+  padding:24px;margin:20px 0;text-align:center;
+  box-shadow:var(--sombra-card);
+}
+.resultado.show{display:block;}
+.resultado h2{
+  font-family:'Cinzel',serif;font-size:22px;
+  letter-spacing:2px;margin-bottom:12px;
+}
+.resultado .acertos{
+  font-family:'Cinzel',serif;font-size:48px;font-weight:900;
+  margin:10px 0;
+}
+.resultado .msg{font-size:14px;opacity:0.95;font-style:italic;}
+
+.input-import{display:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📝 QUIZ — HISTÓRIA</h1>
+  <div class="subt">Capítulos 5 e 6 — Egito, Núbia, China e Índia · 15 questões</div>
+</div>
+
+<div class="barra-codigo" id="barraCodigo">
+  🔓 Código de liberação: <span class="codigo" id="barraCodigoTexto">---</span>
+</div>
+
+<div class="progress-container" id="progressContainer">
+  <div class="progress-info">
+    <span id="progLabel">📋 RESPONDIDAS: 0 / 15</span>
+    <span id="progPercent">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+</div>
+
+<div class="save-panel">
+  <span class="status" id="saveStatus">💾 Aguardando primeiro salvamento…</span>
+  <button onclick="exportar()">📥 Exportar</button>
+  <button onclick="document.getElementById('imp').click()">📤 Importar</button>
+  <input type="file" id="imp" class="input-import" accept=".json" onchange="importar(event)">
+  <button class="zerar" onclick="zerar()">🗑️ Zerar tudo</button>
+</div>
+
+<div class="container">
+
+<div class="intro" id="introBox">
+  <h2>📜 Como funciona</h2>
+  <p>Jovem aprendiz, responda <strong>todas as 15 questões</strong> antes de enviar. Depois do envio:</p>
+  <ul>
+    <li>As respostas ficam <strong>travadas</strong> (não dá para mudar)</li>
+    <li>Aparece o <strong>código de liberação</strong> no topo da tela</li>
+    <li>Digite o código aqui na tela para liberar o gabarito completo</li>
+    <li>O código pode ser conferido pela sua mãe!</li>
+  </ul>
+</div>
+
+<div id="questoes-container"></div>
+
+<div class="submit-area" id="submitArea">
+  <div class="info" id="submitInfo">⚠️ Responda todas as 15 questões para liberar o envio.</div>
+  <button class="btn-enviar" id="btnEnviar" onclick="enviar()" disabled>📤 ENVIAR RESPOSTAS</button>
+</div>
+
+<div class="tela-codigo" id="telaCodigo">
+  <h3>🔓 LIBERAR GABARITO</h3>
+  <div class="codigo-display">
+    <div class="code" id="codigoTexto">---</div>
+    <div class="label">Código de Liberação</div>
+  </div>
+  <div class="instrucao">📌 Mostre o código acima para sua mãe ou digite-o no campo abaixo para liberar o gabarito completo com explicações.</div>
+  <div class="input-codigo">
+    <input type="text" id="inputCodigo" placeholder="MED-XX-YY" maxlength="9">
+    <button onclick="validarCodigo()">🔍 Validar</button>
+  </div>
+  <div id="msgCodigo" style="text-align:center;margin-top:10px;font-size:13px;font-weight:600;"></div>
+</div>
+
+<div class="resultado" id="resultado">
+  <h2>🏆 RESULTADO</h2>
+  <div class="acertos"><span id="resAcertos">0</span> / 15</div>
+  <div class="msg" id="resMsg">Continue estudando!</div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'historia_cap5_6_quiz_v1';
+
+const QUESTOES = [
+  {
+    p:'(Cap. 5) O Egito antigo se desenvolveu em qual continente?',
+    alts:[
+      {t:'Asiático, pela proximidade com a Mesopotâmia.', c:false, e:'Errado. Embora o Egito fique próximo da Ásia, ele está no continente AFRICANO.'},
+      {t:'Africano, próximo ao Deserto do Saara e às margens do rio Nilo.', c:true, e:'Correto. O Egito fica na ÁFRICA. A região era praticamente desértica, e o rio Nilo foi essencial para a sobrevivência da civilização.'},
+      {t:'Europeu, ao sul do Mar Mediterrâneo.', c:false, e:'Errado. O Egito não fica na Europa. Apenas tem fronteira marítima com o Mediterrâneo, mas seu território é africano.'},
+      {t:'Oriente Médio, atual região do Iraque.', c:false, e:'Errado. Oriente Médio é uma região, não um continente. E o Egito não está lá — fica na África.'}
+    ]
+  },
+  {
+    p:'(Cap. 5) Por que o historiador Heródoto disse que o "Egito é um presente do Nilo"?',
+    alts:[
+      {t:'Porque o Nilo era um rio que pertencia ao faraó como propriedade pessoal.', c:false, e:'Errado. O Nilo não era propriedade do faraó. Ele era considerado sagrado e fundamental para todos.'},
+      {t:'Porque o Nilo separava o Egito dos seus inimigos militares.', c:false, e:'Errado. O Nilo não tinha função militar de fronteira — sua importância era econômica e religiosa.'},
+      {t:'Porque sem as cheias do Nilo a agricultura egípcia não seria possível, dado que a região era desértica.', c:true, e:'Correto. A região do Egito era praticamente desértica. As cheias do Nilo depositavam sedimentos férteis no solo, permitindo a agricultura. Sem o Nilo, não haveria civilização egípcia.'},
+      {t:'Porque o Nilo fornecia ouro para os faraós comprarem mercadorias estrangeiras.', c:false, e:'Errado. Quem era a "terra do ouro" era a Núbia, não o Egito. O Nilo dava fertilidade, não ouro.'}
+    ]
+  },
+  {
+    p:'(Cap. 5) O que é uma teocracia?',
+    alts:[
+      {t:'Forma de governo em que o povo elege seus representantes.', c:false, e:'Errado. Isso é democracia ("demos" = povo + "cracia" = poder).'},
+      {t:'Forma de governo ligada à religião, onde o líder é visto como representante divino.', c:true, e:'Correto. Teocracia vem de "teo" (divino) + "cracia" (poder). No Egito, o faraó era visto como a personificação dos deuses na Terra — por isso o Egito era uma teocracia.'},
+      {t:'Sistema em que vários partidos políticos disputam o poder.', c:false, e:'Errado. Isso descreve uma democracia partidária moderna, não teocracia.'},
+      {t:'Governo controlado pelos comerciantes e ricos da sociedade.', c:false, e:'Errado. Isso seria uma plutocracia. Teocracia envolve poder religioso.'}
+    ]
+  },
+  {
+    p:'(Cap. 5) Sobre a sociedade egípcia, é CORRETO afirmar que:',
+    alts:[
+      {t:'Todos os trabalhadores eram escravos prisioneiros de guerra.', c:false, e:'Errado. Os camponeses (felás) eram LIVRES, não escravos. Eles formavam a maior parte da população, mas pagavam impostos pesados.'},
+      {t:'Era hierarquizada e hereditária, com pouca mobilidade social entre as camadas.', c:true, e:'Correto. A sociedade era organizada em camadas (do faraó no topo aos camponeses e escravos na base) e a posição passava de pai para filho — quem nascia em uma camada permanecia nela.'},
+      {t:'Os comerciantes ocupavam o topo da hierarquia social.', c:false, e:'Errado. No topo estavam o faraó e a família real. Os comerciantes eram parte da camada intermediária.'},
+      {t:'Os escribas eram pessoas comuns sem importância no governo.', c:false, e:'Errado. Os escribas eram MUITO importantes porque eram os únicos que sabiam ler e escrever — faziam todos os registros do governo.'}
+    ]
+  },
+  {
+    p:'(Cap. 5) O que é "antropozoomorfismo" na religião egípcia?',
+    alts:[
+      {t:'A crença em um único deus criador do universo.', c:false, e:'Errado. Isso é monoteísmo. Os egípcios eram politeístas.'},
+      {t:'Forma de representação dos deuses com partes humanas e partes animais.', c:true, e:'Correto. "Antropo" = humano + "zoo" = animal + "morfo" = forma. Os deuses egípcios eram representados com características humanas E animais, como Anúbis (corpo humano, cabeça de chacal) e Hórus (corpo humano, cabeça de falcão).'},
+      {t:'Prática de adorar apenas animais sagrados, sem deuses humanos.', c:false, e:'Errado. Os deuses egípcios não eram apenas animais — eram uma mistura de humano e animal.'},
+      {t:'Crença de que os faraós se transformavam em animais após a morte.', c:false, e:'Errado. Os egípcios acreditavam em vida após a morte, mas não em transformação em animais — por isso o processo de mumificação.'}
+    ]
+  },
+  {
+    p:'(Cap. 5) Qual era a função do "Livro dos Mortos" na religião egípcia?',
+    alts:[
+      {t:'Registrar a lista de mortos durante as cheias do Nilo.', c:false, e:'Errado. Não era um livro de registro de óbitos. Tinha função religiosa.'},
+      {t:'Ensinar os escribas a fazer mumificação.', c:false, e:'Errado. A mumificação era feita pelos sacerdotes, e o livro não era um manual técnico.'},
+      {t:'Servir como guia para a alma do morto no outro mundo.', c:true, e:'Correto. O Livro dos Mortos era um rolo de papiro colocado junto ao corpo mumificado. Funcionava como um guia para a alma no mundo dos mortos.'},
+      {t:'Registrar as guerras dos faraós contra os povos vizinhos.', c:false, e:'Errado. Esse tipo de registro existia, mas era feito em outros documentos — não no Livro dos Mortos.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Por que a região chamada "Núbia" recebeu esse nome?',
+    alts:[
+      {t:'Porque ficava no Vale do Nilo.', c:false, e:'Errado. Embora ficasse perto do Nilo, o nome NÚBIA tem outro significado.'},
+      {t:'Porque significa "terra do ouro", devido às riquezas minerais da região.', c:true, e:'Correto. NÚBIA significa "terra do ouro" porque a região era riquíssima em ouro, além de cobre, ferro e pedras preciosas como ametista, turquesa e rubi.'},
+      {t:'Porque foi nomeada pelos faraós egípcios em homenagem a uma deusa.', c:false, e:'Errado. O nome se refere às riquezas minerais (ouro), não a uma divindade.'},
+      {t:'Porque era a região mais escura do continente africano.', c:false, e:'Errado. O nome Núbia se refere ao OURO, não à cor.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Sobre o modelo de escravidão na Núbia:',
+    alts:[
+      {t:'Era idêntico ao das outras civilizações antigas, sem mobilidade social.', c:false, e:'Errado. Na Núbia havia algo DIFERENTE: os escravizados podiam se integrar à sociedade.'},
+      {t:'Não existia escravidão na sociedade núbia.', c:false, e:'Errado. Existia escravidão sim. A diferença era a possibilidade de integração.'},
+      {t:'Os escravizados podiam se integrar à sociedade e alcançar cargos importantes.', c:true, e:'Correto. Diferente de outras civilizações antigas, na Núbia os escravizados podiam se integrar à sociedade e até alcançar posições importantes na política ou administração. Isso não significa, porém, que não havia desigualdade social.'},
+      {t:'Os escravizados eram sempre prisioneiros estrangeiros, nunca núbios.', c:false, e:'Errado. Embora muitos fossem prisioneiros de guerra, o ponto-chave é a possibilidade de integração social.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Quem eram os "faraós negros" mencionados no capítulo?',
+    alts:[
+      {t:'Os egípcios que governaram a Núbia entre os séculos XVI e XI a.C.', c:false, e:'Errado. Esses eram os egípcios DOMINANDO a Núbia, não os faraós negros. Faraós negros são da Núbia.'},
+      {t:'Os líderes da Núbia (Reino de Kush) que conquistaram o Egito e fundaram a XXV dinastia egípcia.', c:true, e:'Correto. Os faraós negros foram os líderes núbios que, entre os séculos VIII a.C. e VII a.C., conquistaram o Egito e fundaram a XXV dinastia egípcia.'},
+      {t:'Os reis do Reino de Axum que se converteram ao cristianismo.', c:false, e:'Errado. O Reino de Axum é diferente do Reino de Kush. Quem se converteu ao cristianismo foi o rei Ezana, de Axum.'},
+      {t:'Os sacerdotes do templo do deus Amon em Tebas.', c:false, e:'Errado. Os faraós negros eram governantes (não sacerdotes), embora precisassem ir ao templo de Amon para serem consagrados.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Quais eram os três principais rios da China antiga e suas respectivas cores?',
+    alts:[
+      {t:'Tigre, Eufrates e Jordão — rio Azul, rio Vermelho e rio Amarelo.', c:false, e:'Errado. Tigre, Eufrates e Jordão são rios da Mesopotâmia e Oriente Médio, não da China.'},
+      {t:'Huang Ho (Amarelo), Yang-tsé (Azul) e Si-kiang (Vermelho).', c:true, e:'Correto. Os três principais rios da China antiga são: Huang Ho = rio Amarelo, Yang-tsé = rio Azul, Si-kiang = rio Vermelho. A civilização chinesa se desenvolveu ao longo deles.'},
+      {t:'Indo, Ganges e Brahmaputra — rio Amarelo, rio Azul e rio Sagrado.', c:false, e:'Errado. Indo e Ganges são rios da Índia, não da China.'},
+      {t:'Mekong, Salween e Irrawaddy — rio Verde, rio Marrom e rio Cinza.', c:false, e:'Errado. Embora esses rios existam na Ásia, não são os principais da China antiga estudada no capítulo.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) A Muralha da China começou a ser construída em qual dinastia e com qual objetivo?',
+    alts:[
+      {t:'Dinastia Shang, para separar o território dos camponeses e dos nobres.', c:false, e:'Errado. A muralha não foi construída na Shang nem com esse objetivo.'},
+      {t:'Dinastia Han, como homenagem a Confúcio.', c:false, e:'Errado. A construção começou na Qin, não na Han. E não foi homenagem a Confúcio.'},
+      {t:'Dinastia Qin, para conter as invasões dos povos do norte.', c:true, e:'Correto. A construção começou na Dinastia Qin (com o imperador Qin Shi Huang Di), com o objetivo de CONTER AS INVASÕES DOS POVOS DO NORTE.'},
+      {t:'Dinastia Zhou, para impedir a entrada dos egípcios na China.', c:false, e:'Errado. Não foi na Zhou. E os egípcios nunca tentaram invadir a China — a muralha era contra povos do norte da Ásia.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Qual das alternativas descreve corretamente o filósofo Confúcio e suas ideias?',
+    alts:[
+      {t:'Foi o líder religioso que fundou o budismo na Índia.', c:false, e:'Errado. O budismo foi fundado por Sidarta Gautama (Buda) na Índia. Confúcio era chinês.'},
+      {t:'Foi o filósofo chinês mais conhecido, que defendia que a harmonia do mundo deveria vir da família, e pregava sinceridade, moderação, justiça e fidelidade.', c:true, e:'Correto. Confúcio (551 a.C. - 479 a.C.) foi o filósofo chinês mais famoso. Suas ideias eram vistas ao mesmo tempo como filosofia e religião (confucionismo). Ele dizia que NÃO existem deuses e que a harmonia do mundo vem da família, liderada pelos governantes.'},
+      {t:'Foi um general da Dinastia Qin que mandou construir a Muralha da China.', c:false, e:'Errado. O imperador que mandou começar a Muralha foi Qin Shi Huang Di, não Confúcio. Confúcio era filósofo, não governante.'},
+      {t:'Foi um faraó negro que dominou a China antiga.', c:false, e:'Errado. Faraós negros eram da Núbia, não da China. E Confúcio era filósofo chinês.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Sobre a civilização chinesa antiga, marque a alternativa CORRETA:',
+    alts:[
+      {t:'Os chineses não davam importância à educação, e poucos sabiam ler.', c:false, e:'Errado. Pelo contrário: os chineses SEMPRE valorizaram a educação. Já existiam escolas públicas e centros de estudos avançados (parecidos com universidades atuais).'},
+      {t:'Os chineses inventaram a pólvora, a bússola, o papel e a acupuntura, entre outras contribuições.', c:true, e:'Correto. Os chineses foram responsáveis por muitas invenções e descobertas usadas até hoje: pólvora, bússola, sismógrafo, papel, dominó, sorvete, acupuntura, hashi (kuàizi) e o aperfeiçoamento do ábaco (suanpan).'},
+      {t:'Os comerciantes eram a classe mais valorizada por gerar riqueza ao país.', c:false, e:'Errado. Os comerciantes eram os MENOS valorizados porque lucravam do trabalho produzido pelas outras pessoas.'},
+      {t:'A China era um território isolado e não fazia comércio com outras civilizações.', c:false, e:'Errado. A China comerciava muito! A Rota da Seda ligava a China ao continente europeu, passando pela Ásia do Sul.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Como funcionava o sistema de castas na civilização indiana antiga?',
+    alts:[
+      {t:'Era um sistema flexível onde qualquer pessoa podia mudar de casta através do esforço pessoal.', c:false, e:'Errado. O sistema era RÍGIDO — NINGUÉM podia mudar de casta durante a vida.'},
+      {t:'Existiam apenas duas castas: os ricos e os pobres.', c:false, e:'Errado. Existiam quatro castas principais (brâmanes, xátrias, vaixás, sudras) mais os dalits (intocáveis) que ficavam de fora.'},
+      {t:'Era baseado nos Vedas e na crença da reencarnação; ninguém podia mudar de casta durante a vida.', c:true, e:'Correto. O sistema de castas era baseado nos Vedas (livros sagrados em sânscrito) e na crença da reencarnação — a casta em que se nascia era resultado das ações em vidas passadas. Por isso, ninguém podia mudar de casta durante a vida.'},
+      {t:'Era um sistema criado pelos britânicos durante a colonização da Índia.', c:false, e:'Errado. O sistema de castas é muito mais antigo que a colonização britânica — vem da Antiguidade indiana.'}
+    ]
+  },
+  {
+    p:'(Cap. 6) Qual a principal diferença entre o budismo e o hinduísmo em relação às castas?',
+    alts:[
+      {t:'Os dois reforçam o sistema de castas e proíbem a mobilidade social.', c:false, e:'Errado. O hinduísmo está ligado ao sistema de castas, mas o budismo NÃO.'},
+      {t:'O budismo rompeu com a tradição das castas, afirmando que todos podem se libertar das angústias, inclusive os de castas inferiores.', c:true, e:'Correto. O budismo (fundado por Sidarta Gautama, o Buda, no século VI a.C.) rompeu com a tradição das castas. Para os budistas, todas as pessoas, INCLUSIVE membros das castas inferiores, podem se libertar das angústias e alcançar o nirvana (estado de paz, pureza e libertação).'},
+      {t:'O budismo defende a divisão em mais castas que o hinduísmo.', c:false, e:'Errado. O budismo não criou mais castas — ele ROMPEU com o sistema de castas.'},
+      {t:'O hinduísmo é mais antigo que o budismo e foi criado no Egito.', c:false, e:'Errado. O hinduísmo é mais antigo, sim, mas foi criado na ÍNDIA, não no Egito.'}
+    ]
+  }
+];
+
+let estado = {
+  respostas: {},
+  enviado: false,
+  codigo: null,
+  acertos: 0,
+  liberado: false,
+  ultimoSave: null
+};
+
+function carregar() {
+  try {
+    const d = localStorage.getItem(STORAGE_KEY);
+    if (d) estado = JSON.parse(d);
+  } catch(e) {}
+}
+
+function salvar() {
+  estado.ultimoSave = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  atualizarStatus();
+}
+
+function atualizarStatus() {
+  const el = document.getElementById('saveStatus');
+  if (estado.ultimoSave) {
+    const d = new Date(estado.ultimoSave);
+    el.textContent = `💾 Salvo em ${d.toLocaleString('pt-BR')}`;
+  }
+}
+
+function exportar() {
+  const blob = new Blob([JSON.stringify(estado, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `quiz_historia_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importar(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      estado = JSON.parse(e.target.result);
+      salvar();
+      renderizar();
+      alert('✅ Progresso importado!');
+    } catch(err) { alert('❌ Arquivo inválido'); }
+  };
+  r.readAsText(file);
+}
+
+function zerar() {
+  if (confirm('Tem certeza? Isso apaga TUDO, inclusive respostas enviadas.')) {
+    estado = {respostas:{}, enviado:false, codigo:null, acertos:0, liberado:false, ultimoSave:null};
+    localStorage.removeItem(STORAGE_KEY);
+    renderizar();
+  }
+}
+
+function gerarCodigo(acertos) {
+  // MED-XX-YY com XX = acertos formatado em 2 dígitos, YY = 2 letras aleatórias sem I/O
+  const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const yy = letras[Math.floor(Math.random()*letras.length)] + letras[Math.floor(Math.random()*letras.length)];
+  const xx = String(acertos).padStart(2,'0');
+  return `MED-${xx}-${yy}`;
+}
+
+function selecionar(qIdx, aIdx) {
+  if (estado.enviado) return;
+  estado.respostas[qIdx] = aIdx;
+  salvar();
+  renderizar();
+}
+
+function renderizar() {
+  const cont = document.getElementById('questoes-container');
+  cont.innerHTML = '';
+  QUESTOES.forEach((q,qi) => {
+    const div = document.createElement('div');
+    div.className = 'questao';
+    const respUser = estado.respostas[qi];
+    const corretaIdx = q.alts.findIndex(a => a.c);
+    let altsHtml = q.alts.map((a,ai) => {
+      let classes = 'alt';
+      if (estado.enviado && estado.liberado) {
+        if (a.c) classes += ' correta';
+        else if (respUser === ai) classes += ' minha-errada';
+        else classes += ' errada';
+      } else if (respUser === ai) {
+        classes += ' selecionada';
+      }
+      const letra = String.fromCharCode(97+ai);
+      return `
+        <label class="${classes}" onclick="selecionar(${qi},${ai})">
+          <input type="radio" name="q${qi}" ${respUser===ai?'checked':''} ${estado.enviado?'disabled':''}>
+          <span><span class="letra">${letra})</span> ${a.t}</span>
+        </label>
+      `;
+    }).join('');
+    let exp = '';
+    if (estado.enviado && estado.liberado) {
+      const expHtml = q.alts.map((a,ai) => {
+        const letra = String.fromCharCode(97+ai);
+        const cor = a.c ? 'var(--verde)' : 'var(--cinza-erro)';
+        return `<div style="margin-bottom:6px;"><strong style="color:${cor};">${letra}) ${a.c?'✓ CORRETA':'✗ Errada'}:</strong> ${a.e}</div>`;
+      }).join('');
+      exp = `<div class="explicacao show">${expHtml}</div>`;
+    }
+    div.innerHTML = `
+      <div class="questao-num">Questão ${qi+1}</div>
+      <div class="questao-texto">${q.p}</div>
+      <div class="alternativas">${altsHtml}</div>
+      ${exp}
+    `;
+    cont.appendChild(div);
+  });
+
+  const respCount = Object.keys(estado.respostas).length;
+  document.getElementById('progLabel').textContent = `📋 RESPONDIDAS: ${respCount} / 15`;
+  const pct = Math.round((respCount/15)*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progPercent').textContent = pct+'%';
+
+  const btn = document.getElementById('btnEnviar');
+  const info = document.getElementById('submitInfo');
+  if (estado.enviado) {
+    document.getElementById('submitArea').style.display = 'none';
+    document.getElementById('introBox').style.display = 'none';
+    document.getElementById('telaCodigo').classList.add('show');
+    document.getElementById('codigoTexto').textContent = estado.codigo;
+    document.getElementById('barraCodigo').classList.add('show');
+    document.getElementById('barraCodigoTexto').textContent = estado.codigo;
+    if (estado.liberado) {
+      document.getElementById('resultado').classList.add('show');
+      document.getElementById('resAcertos').textContent = estado.acertos;
+      const msg = estado.acertos >= 13 ? '🏆 Excelente! Você dominou o conteúdo!' :
+                  estado.acertos >= 10 ? '👍 Muito bom! Continue assim!' :
+                  estado.acertos >= 7 ? '📚 Bom! Vale revisar alguns tópicos.' :
+                  '💪 Que tal voltar para a Leitura Guiada e o Resumo? Você consegue!';
+      document.getElementById('resMsg').textContent = msg;
+    }
+  } else {
+    if (respCount === 15) {
+      btn.disabled = false;
+      info.textContent = '✅ Todas respondidas! Pode enviar.';
+      info.style.color = 'var(--verde)';
+    } else {
+      btn.disabled = true;
+      info.textContent = `⚠️ Faltam ${15-respCount} questões para liberar o envio.`;
+      info.style.color = 'var(--tinta-suave)';
+    }
+  }
+}
+
+function enviar() {
+  if (Object.keys(estado.respostas).length < 15) return;
+  if (!confirm('Tem certeza? Depois de enviar, não dá para mudar as respostas.')) return;
+  let acertos = 0;
+  QUESTOES.forEach((q,qi) => {
+    const corretaIdx = q.alts.findIndex(a => a.c);
+    if (estado.respostas[qi] === corretaIdx) acertos++;
+  });
+  estado.acertos = acertos;
+  estado.codigo = gerarCodigo(acertos);
+  estado.enviado = true;
+  salvar();
+  renderizar();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validarCodigo() {
+  const inp = document.getElementById('inputCodigo').value.trim().toUpperCase();
+  const msg = document.getElementById('msgCodigo');
+  if (inp === estado.codigo) {
+    estado.liberado = true;
+    salvar();
+    renderizar();
+    msg.textContent = '✅ Gabarito liberado!';
+    msg.style.color = 'var(--verde)';
+  } else {
+    msg.textContent = '❌ Código incorreto. Tente novamente.';
+    msg.style.color = 'var(--vermelho)';
+  }
+}
+
+carregar();
+renderizar();
+atualizarStatus();
+</script>
+</body>
+</html>

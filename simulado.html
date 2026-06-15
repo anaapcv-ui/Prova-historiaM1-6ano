@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado — História Caps. 5 e 6 — Egito, Núbia, China e Índia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papiro:#f4e9d0;
+  --papiro-claro:#faf2dc;
+  --papiro-escuro:#e8d9b5;
+  --tinta:#3d2817;
+  --tinta-suave:#5c3a1e;
+  --dourado:#c9a352;
+  --dourado-escuro:#9a7a30;
+  --vermelho:#a04030;
+  --verde:#3a7d5c;
+  --azul:#1e3a5f;
+  --azul-claro:#3a5a7d;
+  --roxo:#6b4a8f;
+  --laranja:#c47d3a;
+  --cinza:#888;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--papiro);
+  color:var(--tinta);
+  line-height:1.6;
+  padding:20px;
+  min-height:100vh;
+}
+.container{max-width:900px;margin:0 auto}
+
+/* HEADER AZUL ESCURO + BARRA VERMELHA — padrão Receita A */
+.header{
+  background:var(--azul);
+  color:var(--papiro-claro);
+  padding:30px 25px 25px;
+  border-radius:12px 12px 0 0;
+  position:relative;
+}
+.header h1{
+  font-family:'Cinzel',serif;
+  font-size:1.8em;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.header .subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2em;
+  font-style:italic;
+  color:var(--dourado);
+}
+.barra-vermelha{
+  height:6px;
+  background:var(--vermelho);
+}
+
+.intro-box{
+  background:var(--papiro-claro);
+  border:2px solid var(--dourado);
+  border-top:none;
+  padding:25px;
+  border-radius:0 0 12px 12px;
+  margin-bottom:25px;
+}
+.intro-box h2{
+  font-family:'Cinzel',serif;
+  color:var(--azul);
+  margin-bottom:12px;
+  font-size:1.2em;
+}
+.intro-box p{margin-bottom:10px;font-size:0.98em}
+.intro-box ul{margin:10px 0 10px 25px}
+.intro-box li{margin-bottom:6px;font-size:0.95em}
+
+.tipos-legenda{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+.tipo-badge{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:0.78em;
+  font-weight:600;
+  color:white;
+}
+.badge-mc{background:var(--azul-claro)}
+.badge-vf{background:var(--verde)}
+.badge-soma{background:var(--roxo)}
+.badge-disc{background:var(--laranja)}
+.badge-corr{background:var(--vermelho)}
+
+/* QUESTÕES */
+.questao{
+  background:white;
+  border:1px solid var(--papiro-escuro);
+  border-left:5px solid var(--dourado);
+  padding:22px;
+  margin-bottom:20px;
+  border-radius:8px;
+  box-shadow:0 2px 4px rgba(61,40,23,0.05);
+}
+.questao-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.questao-num{
+  font-family:'Cinzel',serif;
+  font-weight:700;
+  color:var(--azul);
+  font-size:1.05em;
+}
+.enunciado{
+  margin-bottom:15px;
+  font-size:0.98em;
+  line-height:1.65;
+}
+.enunciado strong{color:var(--tinta-suave)}
+
+/* MÚLTIPLA ESCOLHA */
+.alternativas{list-style:none}
+.alternativa{
+  background:var(--papiro-claro);
+  border:1px solid var(--papiro-escuro);
+  padding:11px 14px;
+  margin-bottom:7px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-size:0.94em;
+}
+.alternativa:hover:not(.disabled){
+  background:var(--papiro-escuro);
+  border-color:var(--dourado);
+}
+.alternativa.selecionada{
+  background:#e8d9b5;
+  border-color:var(--dourado-escuro);
+  font-weight:500;
+}
+.alternativa.disabled{cursor:default;opacity:0.85}
+.alternativa input{margin-right:10px;cursor:pointer}
+
+/* V/F COM ROMANOS */
+.vf-bloco{
+  background:var(--papiro-claro);
+  padding:13px 15px;
+  margin-bottom:8px;
+  border-radius:6px;
+  border-left:3px solid var(--verde);
+}
+.vf-bloco .romano{
+  font-weight:700;
+  color:var(--verde);
+  margin-right:8px;
+  font-family:'Cinzel',serif;
+}
+.vf-radios{
+  margin-top:8px;
+  display:flex;
+  gap:18px;
+}
+.vf-radios label{
+  cursor:pointer;
+  font-weight:500;
+  font-size:0.92em;
+}
+.vf-radios input{margin-right:5px}
+
+/* SOMATÓRIO UFPR */
+.soma-bloco{
+  background:#f3edf7;
+  padding:12px 15px;
+  margin-bottom:8px;
+  border-radius:6px;
+  border-left:3px solid var(--roxo);
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.soma-numero{
+  font-weight:700;
+  color:var(--roxo);
+  font-family:'Cinzel',serif;
+  min-width:35px;
+  padding-top:2px;
+}
+.soma-texto{flex:1;font-size:0.94em}
+.soma-check{margin-top:4px}
+.soma-check input{
+  width:18px;height:18px;cursor:pointer;
+}
+.soma-total{
+  margin-top:15px;
+  padding:12px;
+  background:var(--roxo);
+  color:white;
+  border-radius:6px;
+  text-align:center;
+  font-weight:600;
+}
+.soma-input{
+  width:80px;
+  padding:8px;
+  font-size:1.1em;
+  text-align:center;
+  border:none;
+  border-radius:4px;
+  margin-left:10px;
+}
+
+/* DISCURSIVA */
+.discursiva-area{
+  width:100%;
+  min-height:120px;
+  padding:12px;
+  border:2px solid var(--papiro-escuro);
+  border-radius:6px;
+  font-family:'Inter',sans-serif;
+  font-size:0.95em;
+  resize:vertical;
+  background:var(--papiro-claro);
+}
+.discursiva-area:focus{
+  outline:none;
+  border-color:var(--laranja);
+}
+.discursiva-aviso{
+  margin-top:8px;
+  font-size:0.85em;
+  font-style:italic;
+  color:var(--tinta-suave);
+}
+
+/* CORRELAÇÃO */
+.corr-instrucao{
+  background:#fff4e8;
+  padding:10px 14px;
+  border-radius:6px;
+  margin-bottom:12px;
+  font-size:0.92em;
+  border-left:3px solid var(--vermelho);
+}
+.corr-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:10px;
+}
+.corr-coluna h4{
+  font-family:'Cinzel',serif;
+  color:var(--vermelho);
+  margin-bottom:8px;
+  font-size:0.95em;
+}
+.corr-item{
+  background:var(--papiro-claro);
+  padding:10px 12px;
+  margin-bottom:6px;
+  border-radius:5px;
+  font-size:0.92em;
+  border:1px solid var(--papiro-escuro);
+}
+.corr-item-num{
+  font-weight:700;
+  color:var(--vermelho);
+}
+.corr-respostas{
+  margin-top:12px;
+  background:var(--papiro-claro);
+  padding:12px;
+  border-radius:6px;
+}
+.corr-respostas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:8px;
+  margin-top:8px;
+}
+.corr-resp-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:white;
+  padding:6px 8px;
+  border-radius:4px;
+}
+.corr-resp-item label{font-weight:600;font-size:0.9em}
+.corr-resp-item select{
+  flex:1;
+  padding:5px;
+  border:1px solid var(--papiro-escuro);
+  border-radius:4px;
+  font-size:0.9em;
+}
+
+/* BOTÕES */
+.botoes-acao{
+  text-align:center;
+  margin:30px 0;
+}
+.btn{
+  background:var(--azul);
+  color:white;
+  border:none;
+  padding:14px 32px;
+  font-size:1em;
+  font-weight:600;
+  border-radius:8px;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  transition:all 0.2s;
+  margin:5px;
+}
+.btn:hover{background:var(--azul-claro);transform:translateY(-1px)}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-vermelho{background:var(--vermelho)}
+.btn-vermelho:hover{background:#c25448}
+
+/* RESULTADO */
+.resultado{
+  display:none;
+  background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+  color:white;
+  padding:30px;
+  border-radius:12px;
+  margin:25px 0;
+  text-align:center;
+}
+.resultado.visivel{display:block}
+.resultado h2{
+  font-family:'Cinzel',serif;
+  font-size:1.6em;
+  margin-bottom:15px;
+  color:var(--dourado);
+}
+.codigo-sim{
+  font-family:'Cinzel',serif;
+  font-size:2.5em;
+  letter-spacing:5px;
+  background:rgba(255,255,255,0.15);
+  padding:18px;
+  border-radius:8px;
+  margin:20px 0;
+  border:2px solid var(--dourado);
+}
+.resultado-info{
+  font-size:0.95em;
+  margin-top:15px;
+  line-height:1.7;
+}
+
+/* PAINEL EXPORTAR/IMPORTAR */
+.painel-progresso{
+  background:var(--papiro-escuro);
+  border:1px dashed var(--tinta-suave);
+  padding:18px;
+  border-radius:8px;
+  margin:25px 0;
+  font-size:0.9em;
+}
+.painel-progresso h3{
+  font-family:'Cinzel',serif;
+  color:var(--azul);
+  margin-bottom:10px;
+  font-size:1em;
+}
+.timestamp{color:var(--tinta-suave);font-size:0.85em;margin-bottom:10px;font-style:italic}
+.painel-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.btn-pequeno{
+  padding:7px 14px;
+  font-size:0.85em;
+  background:var(--tinta-suave);
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+}
+.btn-pequeno:hover{background:var(--tinta)}
+.btn-zerar{background:var(--vermelho)}
+
+/* GABARITO */
+.gabarito-secao{
+  display:none;
+  margin-top:30px;
+}
+.gabarito-secao.visivel{display:block}
+.gabarito-titulo{
+  font-family:'Cinzel',serif;
+  color:var(--azul);
+  font-size:1.4em;
+  margin-bottom:18px;
+  padding-bottom:8px;
+  border-bottom:3px solid var(--dourado);
+}
+.gabarito-item{
+  background:white;
+  border:1px solid var(--papiro-escuro);
+  padding:18px;
+  margin-bottom:15px;
+  border-radius:8px;
+}
+.gabarito-item h4{
+  color:var(--azul);
+  margin-bottom:10px;
+  font-size:1em;
+}
+.resposta-correta{
+  background:#d4edda;
+  border-left:4px solid var(--verde);
+  padding:10px 14px;
+  margin:8px 0;
+  border-radius:5px;
+  font-size:0.93em;
+}
+.resposta-errada{
+  background:#e9ecef;
+  border-left:4px solid var(--cinza);
+  padding:10px 14px;
+  margin:8px 0;
+  border-radius:5px;
+  font-size:0.93em;
+  color:#555;
+}
+
+.aviso-discursiva{
+  background:#fff4e8;
+  border:2px dashed var(--laranja);
+  padding:15px;
+  border-radius:8px;
+  margin-top:10px;
+  font-size:0.92em;
+}
+
+@media(max-width:600px){
+  .corr-grid{grid-template-columns:1fr}
+  .header h1{font-size:1.4em}
+  .codigo-sim{font-size:1.6em;letter-spacing:3px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>SIMULADO — HISTÓRIA</h1>
+  <div class="subtitle">Capítulos 5 e 6 — Egito, Núbia, China e Índia</div>
+</div>
+<div class="barra-vermelha"></div>
+
+<div class="intro-box">
+  <h2>Orientações para o jovem aprendiz</h2>
+  <p>Este simulado contém <strong>26 questões</strong> de tipos variados, no mesmo estilo das provas que você costuma fazer. Leia cada enunciado com atenção e responda no seu ritmo.</p>
+  <p><strong>Tipos de questão presentes:</strong></p>
+  <div class="tipos-legenda">
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+    <span class="tipo-badge badge-vf">V/F com Romanos</span>
+    <span class="tipo-badge badge-soma">Somatório (UFPR)</span>
+    <span class="tipo-badge badge-disc">Discursiva</span>
+    <span class="tipo-badge badge-corr">Correlação</span>
+  </div>
+  <ul style="margin-top:15px">
+    <li>Ao final, clique em <strong>"Encerrar Simulado"</strong> para travar suas respostas e ver seu código SIM.</li>
+    <li>As questões discursivas devem ser revisadas pela sua mãe (gabarito orientativo disponível).</li>
+    <li>Seu progresso é salvo automaticamente.</li>
+  </ul>
+</div>
+
+<div class="painel-progresso">
+  <h3>💾 Seu progresso</h3>
+  <div class="timestamp" id="timestamp">Nenhum progresso salvo ainda</div>
+  <div class="painel-botoes">
+    <button class="btn-pequeno" onclick="exportarProgresso()">📥 Exportar (.json)</button>
+    <button class="btn-pequeno" onclick="document.getElementById('importInput').click()">📤 Importar</button>
+    <input type="file" id="importInput" style="display:none" accept=".json" onchange="importarProgresso(event)">
+    <button class="btn-pequeno btn-zerar" onclick="zerarProgresso()">🔄 Zerar tudo</button>
+  </div>
+</div>
+
+<!-- ===== QUESTÕES (26, MISTURADAS) ===== -->
+
+<!-- Q1 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q1">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 1</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">A antiga civilização egípcia desenvolveu-se às margens do rio Nilo, em uma região predominantemente desértica. Sobre a importância desse rio para o Egito, assinale a alternativa <strong>correta</strong>:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q1" data-alt="a"><input type="radio" name="q1"> a) O Nilo era importante apenas como rota comercial, mas não tinha papel relevante na agricultura egípcia.</li>
+    <li class="alternativa" data-q="q1" data-alt="b"><input type="radio" name="q1"> b) As cheias regulares do Nilo fertilizavam o solo com sedimentos, permitindo o cultivo de alimentos em uma região desértica.</li>
+    <li class="alternativa" data-q="q1" data-alt="c"><input type="radio" name="q1"> c) Os egípcios consideravam o Nilo um obstáculo perigoso e construíam diques para se proteger de suas águas.</li>
+    <li class="alternativa" data-q="q1" data-alt="d"><input type="radio" name="q1"> d) O Nilo era usado apenas pelos sacerdotes em rituais religiosos, sem função econômica.</li>
+  </ul>
+</div>
+
+<!-- Q2 - V/F Romanos -->
+<div class="questao" data-tipo="vf" data-id="q2">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 2</span>
+    <span class="tipo-badge badge-vf">V/F com Romanos</span>
+  </div>
+  <div class="enunciado">Analise as afirmações sobre a <strong>sociedade egípcia</strong> e marque V (verdadeira) ou F (falsa):</div>
+  <div class="vf-bloco">
+    <span class="romano">I.</span> O faraó era considerado a personificação dos deuses na Terra, exercendo poder político e religioso.
+    <div class="vf-radios">
+      <label><input type="radio" name="q2-I" value="V"> V</label>
+      <label><input type="radio" name="q2-I" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">II.</span> Os escribas eram pessoas que dominavam a escrita e faziam registros oficiais do governo, da colheita e dos impostos.
+    <div class="vf-radios">
+      <label><input type="radio" name="q2-II" value="V"> V</label>
+      <label><input type="radio" name="q2-II" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">III.</span> Os camponeses, chamados de felás, formavam a maior parte da população e tinham grande prestígio social na sociedade egípcia.
+    <div class="vf-radios">
+      <label><input type="radio" name="q2-III" value="V"> V</label>
+      <label><input type="radio" name="q2-III" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">IV.</span> A mobilidade social no antigo Egito era ampla, sendo comum um camponês se tornar membro da elite por mérito.
+    <div class="vf-radios">
+      <label><input type="radio" name="q2-IV" value="V"> V</label>
+      <label><input type="radio" name="q2-IV" value="F"> F</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q3 - Somatório -->
+<div class="questao" data-tipo="soma" data-id="q3">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 3</span>
+    <span class="tipo-badge badge-soma">Somatório (UFPR)</span>
+  </div>
+  <div class="enunciado">Sobre a <strong>religião egípcia</strong>, é <strong>correto</strong> afirmar que (some os números das proposições corretas):</div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(01)</span>
+    <span class="soma-texto">Os egípcios eram politeístas, ou seja, acreditavam na existência de vários deuses.</span>
+    <span class="soma-check"><input type="checkbox" name="q3" value="1"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(02)</span>
+    <span class="soma-texto">O antropozoomorfismo é a representação dos deuses com formas que misturam características humanas e animais.</span>
+    <span class="soma-check"><input type="checkbox" name="q3" value="2"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(04)</span>
+    <span class="soma-texto">A mumificação era praticada porque os egípcios acreditavam que precisariam do corpo intacto na vida após a morte.</span>
+    <span class="soma-check"><input type="checkbox" name="q3" value="4"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(08)</span>
+    <span class="soma-texto">O Livro dos Mortos era um manual de leis civis usado pelos faraós para governar o povo.</span>
+    <span class="soma-check"><input type="checkbox" name="q3" value="8"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(16)</span>
+    <span class="soma-texto">Anúbis, deus com cabeça de chacal, estava ligado ao julgamento dos mortos e à passagem para o outro mundo.</span>
+    <span class="soma-check"><input type="checkbox" name="q3" value="16"></span>
+  </div>
+  <div class="soma-total">
+    Soma das proposições corretas: <input type="number" class="soma-input" id="q3-soma" readonly>
+  </div>
+</div>
+
+<!-- Q4 - Discursiva -->
+<div class="questao" data-tipo="disc" data-id="q4">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 4</span>
+    <span class="tipo-badge badge-disc">Discursiva</span>
+  </div>
+  <div class="enunciado">Explique o que é <strong>teocracia</strong> e por que o governo do antigo Egito é classificado dessa forma.</div>
+  <textarea class="discursiva-area" name="q4" placeholder="Escreva sua resposta aqui..."></textarea>
+  <div class="discursiva-aviso">⚠️ Esta questão será corrigida manualmente.</div>
+</div>
+
+<!-- Q5 - Correlação -->
+<div class="questao" data-tipo="corr" data-id="q5">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 5</span>
+    <span class="tipo-badge badge-corr">Correlação</span>
+  </div>
+  <div class="enunciado">Relacione os <strong>deuses egípcios</strong> da coluna A às suas características na coluna B:</div>
+  <div class="corr-instrucao">📌 Use os números (1 a 4) da coluna A para preencher cada característica da coluna B.</div>
+  <div class="corr-grid">
+    <div class="corr-coluna">
+      <h4>COLUNA A — Deuses</h4>
+      <div class="corr-item"><span class="corr-item-num">(1)</span> Osíris</div>
+      <div class="corr-item"><span class="corr-item-num">(2)</span> Ísis</div>
+      <div class="corr-item"><span class="corr-item-num">(3)</span> Hórus</div>
+      <div class="corr-item"><span class="corr-item-num">(4)</span> Anúbis</div>
+    </div>
+    <div class="corr-coluna">
+      <h4>COLUNA B — Características</h4>
+      <div class="corr-item">a) Deus com cabeça de chacal, ligado ao julgamento dos mortos.</div>
+      <div class="corr-item">b) Deus dos mortos, irmão e esposo de Ísis, assassinado por Seth.</div>
+      <div class="corr-item">c) Esposa-irmã de Osíris, juntou os pedaços do esposo e o ressuscitou.</div>
+      <div class="corr-item">d) Filho de Osíris e Ísis, deus com cabeça de falcão.</div>
+    </div>
+  </div>
+  <div class="corr-respostas">
+    <strong>Suas respostas:</strong>
+    <div class="corr-respostas-grid">
+      <div class="corr-resp-item"><label>a)</label><select name="q5-a"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      <div class="corr-resp-item"><label>b)</label><select name="q5-b"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      <div class="corr-resp-item"><label>c)</label><select name="q5-c"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      <div class="corr-resp-item"><label>d)</label><select name="q5-d"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q6">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 6</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">A região da Núbia recebeu esse nome porque significava:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q6" data-alt="a"><input type="radio" name="q6"> a) "terra dos deuses".</li>
+    <li class="alternativa" data-q="q6" data-alt="b"><input type="radio" name="q6"> b) "terra do ouro", devido à grande quantidade desse metal na região.</li>
+    <li class="alternativa" data-q="q6" data-alt="c"><input type="radio" name="q6"> c) "terra dos faraós", em homenagem aos governantes egípcios.</li>
+    <li class="alternativa" data-q="q6" data-alt="d"><input type="radio" name="q6"> d) "terra das pirâmides", pois ali surgiram as primeiras construções desse tipo.</li>
+  </ul>
+</div>
+
+<!-- Q7 - V/F Romanos -->
+<div class="questao" data-tipo="vf" data-id="q7">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 7</span>
+    <span class="tipo-badge badge-vf">V/F com Romanos</span>
+  </div>
+  <div class="enunciado">Analise as afirmações sobre o <strong>modelo de escravidão na Núbia</strong> e marque V ou F:</div>
+  <div class="vf-bloco">
+    <span class="romano">I.</span> A escravidão na Núbia era idêntica à das outras civilizações antigas, sem nenhuma mobilidade social.
+    <div class="vf-radios">
+      <label><input type="radio" name="q7-I" value="V"> V</label>
+      <label><input type="radio" name="q7-I" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">II.</span> Os escravizados na Núbia eram geralmente prisioneiros de guerra.
+    <div class="vf-radios">
+      <label><input type="radio" name="q7-II" value="V"> V</label>
+      <label><input type="radio" name="q7-II" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">III.</span> Diferentemente de outras civilizações antigas, os escravizados na Núbia podiam se integrar à sociedade e alcançar posições importantes na política ou na administração.
+    <div class="vf-radios">
+      <label><input type="radio" name="q7-III" value="V"> V</label>
+      <label><input type="radio" name="q7-III" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">IV.</span> A possibilidade de integração dos escravizados significa que não existia nenhuma desigualdade social na Núbia.
+    <div class="vf-radios">
+      <label><input type="radio" name="q7-IV" value="V"> V</label>
+      <label><input type="radio" name="q7-IV" value="F"> F</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q8 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q8">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 8</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">Sobre o <strong>Reino de Kush</strong> e a sua relação com o Egito, é <strong>correto</strong> afirmar:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q8" data-alt="a"><input type="radio" name="q8"> a) Os cuxitas nunca conseguiram conquistar o Egito; foram sempre dominados pelos egípcios.</li>
+    <li class="alternativa" data-q="q8" data-alt="b"><input type="radio" name="q8"> b) Os cuxitas conquistaram o Egito e fundaram a XXV dinastia, conhecida como dinastia dos faraós negros.</li>
+    <li class="alternativa" data-q="q8" data-alt="c"><input type="radio" name="q8"> c) O Reino de Kush não tinha contato com o Egito por questões religiosas.</li>
+    <li class="alternativa" data-q="q8" data-alt="d"><input type="radio" name="q8"> d) A capital final do Reino de Kush foi Cartum, atual capital do Egito.</li>
+  </ul>
+</div>
+
+<!-- Q9 - Discursiva -->
+<div class="questao" data-tipo="disc" data-id="q9">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 9</span>
+    <span class="tipo-badge badge-disc">Discursiva</span>
+  </div>
+  <div class="enunciado">Explique o papel das <strong>candaces</strong> na sociedade núbia, citando pelo menos duas funções que elas podiam exercer.</div>
+  <textarea class="discursiva-area" name="q9" placeholder="Escreva sua resposta aqui..."></textarea>
+  <div class="discursiva-aviso">⚠️ Esta questão será corrigida manualmente.</div>
+</div>
+
+<!-- Q10 - Somatório -->
+<div class="questao" data-tipo="soma" data-id="q10">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 10</span>
+    <span class="tipo-badge badge-soma">Somatório (UFPR)</span>
+  </div>
+  <div class="enunciado">Sobre a <strong>civilização chinesa antiga</strong>, é <strong>correto</strong> afirmar:</div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(01)</span>
+    <span class="soma-texto">A civilização chinesa se desenvolveu ao longo dos rios Huang Ho, Yang-tsé e Si-kiang.</span>
+    <span class="soma-check"><input type="checkbox" name="q10" value="1"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(02)</span>
+    <span class="soma-texto">A história da China antiga é dividida em dinastias, períodos em que governantes de uma mesma família permaneciam no poder.</span>
+    <span class="soma-check"><input type="checkbox" name="q10" value="2"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(04)</span>
+    <span class="soma-texto">A Muralha da China começou a ser construída durante a Dinastia Qin com o objetivo de conter invasões de povos do norte.</span>
+    <span class="soma-check"><input type="checkbox" name="q10" value="4"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(08)</span>
+    <span class="soma-texto">Confúcio foi um faraó chinês que governou durante a Dinastia Han.</span>
+    <span class="soma-check"><input type="checkbox" name="q10" value="8"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(16)</span>
+    <span class="soma-texto">A agricultura era a principal atividade econômica dos chineses antigos, com destaque para o arroz e o painço.</span>
+    <span class="soma-check"><input type="checkbox" name="q10" value="16"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(32)</span>
+    <span class="soma-texto">Os chineses não valorizavam a educação e por isso não havia escolas no período antigo.</span>
+    <span class="soma-check"><input type="checkbox" name="q10" value="32"></span>
+  </div>
+  <div class="soma-total">
+    Soma das proposições corretas: <input type="number" class="soma-input" id="q10-soma" readonly>
+  </div>
+</div>
+
+<!-- Q11 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q11">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 11</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">Sobre as <strong>invenções e contribuições</strong> dos chineses antigos, assinale a alternativa <strong>correta</strong>:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q11" data-alt="a"><input type="radio" name="q11"> a) Os chineses não desenvolveram nenhuma tecnologia relevante no período antigo.</li>
+    <li class="alternativa" data-q="q11" data-alt="b"><input type="radio" name="q11"> b) Os chineses inventaram o dominó, o sorvete, o papel, a bússola, o sismógrafo e a pólvora, entre outras contribuições.</li>
+    <li class="alternativa" data-q="q11" data-alt="c"><input type="radio" name="q11"> c) Toda a tecnologia chinesa antiga foi copiada da civilização egípcia.</li>
+    <li class="alternativa" data-q="q11" data-alt="d"><input type="radio" name="q11"> d) Os chineses inventaram apenas instrumentos musicais, sem contribuições científicas.</li>
+  </ul>
+</div>
+
+<!-- Q12 - V/F Romanos -->
+<div class="questao" data-tipo="vf" data-id="q12">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 12</span>
+    <span class="tipo-badge badge-vf">V/F com Romanos</span>
+  </div>
+  <div class="enunciado">Analise as afirmações sobre <strong>Confúcio</strong> e marque V ou F:</div>
+  <div class="vf-bloco">
+    <span class="romano">I.</span> Confúcio foi o mais conhecido filósofo chinês e viveu entre 551 a.C. e 479 a.C.
+    <div class="vf-radios">
+      <label><input type="radio" name="q12-I" value="V"> V</label>
+      <label><input type="radio" name="q12-I" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">II.</span> O confucionismo prega que não existem deuses e, portanto, não deveriam existir templos religiosos.
+    <div class="vf-radios">
+      <label><input type="radio" name="q12-II" value="V"> V</label>
+      <label><input type="radio" name="q12-II" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">III.</span> Para Confúcio, a perfeição é alcançada por meio da sinceridade, moderação, justiça e fidelidade.
+    <div class="vf-radios">
+      <label><input type="radio" name="q12-III" value="V"> V</label>
+      <label><input type="radio" name="q12-III" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">IV.</span> As ideias de Confúcio foram rejeitadas pelo Estado chinês e nunca tiveram influência oficial.
+    <div class="vf-radios">
+      <label><input type="radio" name="q12-IV" value="V"> V</label>
+      <label><input type="radio" name="q12-IV" value="F"> F</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q13">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 13</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">Sobre a <strong>civilização indiana antiga</strong> (Harappa e Mohenjo-Daro), é <strong>correto</strong> afirmar:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q13" data-alt="a"><input type="radio" name="q13"> a) Surgiram por volta de 500 a.C. no vale do rio Nilo.</li>
+    <li class="alternativa" data-q="q13" data-alt="b"><input type="radio" name="q13"> b) Surgiram por volta de 2500 a.C. no vale do rio Indo e dependiam das atividades agrícolas.</li>
+    <li class="alternativa" data-q="q13" data-alt="c"><input type="radio" name="q13"> c) Foram fundadas pelos egípcios durante uma expedição militar.</li>
+    <li class="alternativa" data-q="q13" data-alt="d"><input type="radio" name="q13"> d) Eram cidades nômades sem agricultura organizada.</li>
+  </ul>
+</div>
+
+<!-- Q14 - Discursiva -->
+<div class="questao" data-tipo="disc" data-id="q14">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 14</span>
+    <span class="tipo-badge badge-disc">Discursiva</span>
+  </div>
+  <div class="enunciado">Com suas palavras, explique o que era o <strong>sistema de castas</strong> da civilização indiana antiga. Cite pelo menos três castas e a situação dos <strong>dalits</strong>.</div>
+  <textarea class="discursiva-area" name="q14" placeholder="Escreva sua resposta aqui..."></textarea>
+  <div class="discursiva-aviso">⚠️ Esta questão será corrigida manualmente.</div>
+</div>
+
+<!-- Q15 - Correlação -->
+<div class="questao" data-tipo="corr" data-id="q15">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 15</span>
+    <span class="tipo-badge badge-corr">Correlação</span>
+  </div>
+  <div class="enunciado">Relacione os <strong>deuses hindus</strong> da coluna A às suas funções na coluna B:</div>
+  <div class="corr-instrucao">📌 Use os números (1 a 3) da coluna A para preencher cada função da coluna B.</div>
+  <div class="corr-grid">
+    <div class="corr-coluna">
+      <h4>COLUNA A — Deuses</h4>
+      <div class="corr-item"><span class="corr-item-num">(1)</span> Brahma</div>
+      <div class="corr-item"><span class="corr-item-num">(2)</span> Vishnu</div>
+      <div class="corr-item"><span class="corr-item-num">(3)</span> Shiva</div>
+    </div>
+    <div class="corr-coluna">
+      <h4>COLUNA B — Funções</h4>
+      <div class="corr-item">a) Destruidor</div>
+      <div class="corr-item">b) Criador do Universo</div>
+      <div class="corr-item">c) Conservador</div>
+    </div>
+  </div>
+  <div class="corr-respostas">
+    <strong>Suas respostas:</strong>
+    <div class="corr-respostas-grid">
+      <div class="corr-resp-item"><label>a)</label><select name="q15-a"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+      <div class="corr-resp-item"><label>b)</label><select name="q15-b"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+      <div class="corr-resp-item"><label>c)</label><select name="q15-c"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q16 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q16">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 16</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">A religião <strong>budista</strong> foi fundada na Índia no século VI a.C. por:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q16" data-alt="a"><input type="radio" name="q16"> a) Confúcio, filósofo chinês.</li>
+    <li class="alternativa" data-q="q16" data-alt="b"><input type="radio" name="q16"> b) Sidarta Gautama, o Buda, um príncipe que renunciou ao trono para buscar soluções para o sofrimento humano.</li>
+    <li class="alternativa" data-q="q16" data-alt="c"><input type="radio" name="q16"> c) Brahma, deus da criação.</li>
+    <li class="alternativa" data-q="q16" data-alt="d"><input type="radio" name="q16"> d) Champollion, egiptólogo francês.</li>
+  </ul>
+</div>
+
+<!-- Q17 - V/F Romanos -->
+<div class="questao" data-tipo="vf" data-id="q17">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 17</span>
+    <span class="tipo-badge badge-vf">V/F com Romanos</span>
+  </div>
+  <div class="enunciado">Sobre o <strong>hinduísmo</strong> e o <strong>budismo</strong>, analise as afirmações:</div>
+  <div class="vf-bloco">
+    <span class="romano">I.</span> O hinduísmo acredita no carma, ou seja, no resultado das ações tomadas em vidas anteriores.
+    <div class="vf-radios">
+      <label><input type="radio" name="q17-I" value="V"> V</label>
+      <label><input type="radio" name="q17-I" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">II.</span> O Ganges é um rio considerado sagrado pelos hindus, que fazem nele rituais de purificação.
+    <div class="vf-radios">
+      <label><input type="radio" name="q17-II" value="V"> V</label>
+      <label><input type="radio" name="q17-II" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">III.</span> O budismo defende que apenas membros das castas superiores podem alcançar a libertação espiritual.
+    <div class="vf-radios">
+      <label><input type="radio" name="q17-III" value="V"> V</label>
+      <label><input type="radio" name="q17-III" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">IV.</span> O nirvana, no budismo, é o estado de paz, pureza e libertação alcançado pela meditação.
+    <div class="vf-radios">
+      <label><input type="radio" name="q17-IV" value="V"> V</label>
+      <label><input type="radio" name="q17-IV" value="F"> F</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q18 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q18">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 18</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">A <strong>Pedra de Roseta</strong>, descoberta em 1799 durante a expedição de Napoleão Bonaparte, foi fundamental porque:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q18" data-alt="a"><input type="radio" name="q18"> a) Continha mapas detalhados das pirâmides egípcias.</li>
+    <li class="alternativa" data-q="q18" data-alt="b"><input type="radio" name="q18"> b) Apresentava um mesmo texto escrito em hieróglifo egípcio, demótico e grego, o que permitiu a Champollion decifrar os hieróglifos em 1822.</li>
+    <li class="alternativa" data-q="q18" data-alt="c"><input type="radio" name="q18"> c) Continha o nome de todos os faraós egípcios em ordem cronológica.</li>
+    <li class="alternativa" data-q="q18" data-alt="d"><input type="radio" name="q18"> d) Era uma pedra mágica utilizada nos rituais de mumificação.</li>
+  </ul>
+</div>
+
+<!-- Q19 - Somatório -->
+<div class="questao" data-tipo="soma" data-id="q19">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 19</span>
+    <span class="tipo-badge badge-soma">Somatório (UFPR)</span>
+  </div>
+  <div class="enunciado">Sobre o <strong>Reino de Axum</strong>, é <strong>correto</strong> afirmar:</div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(01)</span>
+    <span class="soma-texto">Surgiu por volta do século I da Era Cristã, na região da atual Etiópia.</span>
+    <span class="soma-check"><input type="checkbox" name="q19" value="1"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(02)</span>
+    <span class="soma-texto">Em 335 d.C., os axumitas invadiram e saquearam Méroe, pondo fim ao Reino de Kush.</span>
+    <span class="soma-check"><input type="checkbox" name="q19" value="2"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(04)</span>
+    <span class="soma-texto">No século IV, o rei Ezana se converteu ao cristianismo, transformando o Reino de Axum em império cristão.</span>
+    <span class="soma-check"><input type="checkbox" name="q19" value="4"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(08)</span>
+    <span class="soma-texto">O Reino de Axum nunca manteve relações comerciais com a Índia ou a China.</span>
+    <span class="soma-check"><input type="checkbox" name="q19" value="8"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(16)</span>
+    <span class="soma-texto">As onze igrejas esculpidas na rocha na Etiópia são consideradas Patrimônio Histórico Cultural da Unesco.</span>
+    <span class="soma-check"><input type="checkbox" name="q19" value="16"></span>
+  </div>
+  <div class="soma-total">
+    Soma das proposições corretas: <input type="number" class="soma-input" id="q19-soma" readonly>
+  </div>
+</div>
+
+<!-- Q20 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q20">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 20</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">As principais <strong>religiões praticadas na China</strong> antiga eram:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q20" data-alt="a"><input type="radio" name="q20"> a) taoismo, budismo e confucionismo.</li>
+    <li class="alternativa" data-q="q20" data-alt="b"><input type="radio" name="q20"> b) taoismo, budismo e hinduísmo.</li>
+    <li class="alternativa" data-q="q20" data-alt="c"><input type="radio" name="q20"> c) taoismo, budismo e cristianismo.</li>
+    <li class="alternativa" data-q="q20" data-alt="d"><input type="radio" name="q20"> d) budismo, confucionismo e cristianismo.</li>
+  </ul>
+</div>
+
+<!-- Q21 - V/F Romanos -->
+<div class="questao" data-tipo="vf" data-id="q21">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 21</span>
+    <span class="tipo-badge badge-vf">V/F com Romanos</span>
+  </div>
+  <div class="enunciado">Sobre a <strong>Rota da Seda</strong>, analise:</div>
+  <div class="vf-bloco">
+    <span class="romano">I.</span> A Rota da Seda traçava caminhos de ligação entre o Extremo Oriente e o continente europeu, passando pela Ásia do Sul.
+    <div class="vf-radios">
+      <label><input type="radio" name="q21-I" value="V"> V</label>
+      <label><input type="radio" name="q21-I" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">II.</span> Por meio dessa rota, civilizações orientais e europeias mantinham trocas comerciais e culturais.
+    <div class="vf-radios">
+      <label><input type="radio" name="q21-II" value="V"> V</label>
+      <label><input type="radio" name="q21-II" value="F"> F</label>
+    </div>
+  </div>
+  <div class="vf-bloco">
+    <span class="romano">III.</span> A Rota da Seda era usada apenas por via marítima, através do Oceano Atlântico.
+    <div class="vf-radios">
+      <label><input type="radio" name="q21-III" value="V"> V</label>
+      <label><input type="radio" name="q21-III" value="F"> F</label>
+    </div>
+  </div>
+</div>
+
+<!-- Q22 - Discursiva -->
+<div class="questao" data-tipo="disc" data-id="q22">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 22</span>
+    <span class="tipo-badge badge-disc">Discursiva</span>
+  </div>
+  <div class="enunciado">A frase "Heródoto, historiador grego da Antiguidade, afirmou que o Egito era um presente do Nilo". Explique <strong>o que levou Heródoto a pensar assim</strong>.</div>
+  <textarea class="discursiva-area" name="q22" placeholder="Escreva sua resposta aqui..."></textarea>
+  <div class="discursiva-aviso">⚠️ Esta questão será corrigida manualmente.</div>
+</div>
+
+<!-- Q23 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q23">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 23</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">Sobre a <strong>posição da mulher</strong> nas civilizações estudadas, assinale a alternativa <strong>correta</strong>:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q23" data-alt="a"><input type="radio" name="q23"> a) Na Núbia, as mulheres da família real podiam ser rainhas ou sacerdotisas e as candaces tinham funções políticas, militares e religiosas.</li>
+    <li class="alternativa" data-q="q23" data-alt="b"><input type="radio" name="q23"> b) Na China antiga, durante a Dinastia Han, todas as meninas tinham acesso igual à escola, sem diferenças em relação aos meninos.</li>
+    <li class="alternativa" data-q="q23" data-alt="c"><input type="radio" name="q23"> c) Na Índia antiga, o sistema de castas tratava todas as mulheres da mesma forma, sem diferenças sociais.</li>
+    <li class="alternativa" data-q="q23" data-alt="d"><input type="radio" name="q23"> d) Em todas as civilizações da Antiguidade as mulheres tinham os mesmos direitos políticos dos homens.</li>
+  </ul>
+</div>
+
+<!-- Q24 - Somatório -->
+<div class="questao" data-tipo="soma" data-id="q24">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 24</span>
+    <span class="tipo-badge badge-soma">Somatório (UFPR)</span>
+  </div>
+  <div class="enunciado">Sobre a <strong>relação entre Egito e Núbia</strong>, é <strong>correto</strong> afirmar:</div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(01)</span>
+    <span class="soma-texto">A Núbia era cobiçada pelo Egito por sua riqueza em ouro, marfim, pedras preciosas e por sua posição estratégica para o comércio.</span>
+    <span class="soma-check"><input type="checkbox" name="q24" value="1"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(02)</span>
+    <span class="soma-texto">Por volta de 2600 a.C., o Egito passou a ocupar a Núbia.</span>
+    <span class="soma-check"><input type="checkbox" name="q24" value="2"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(04)</span>
+    <span class="soma-texto">O contato entre os dois povos permitiu o compartilhamento de hábitos e crenças, com semelhanças nos templos, pirâmides e hieróglifos.</span>
+    <span class="soma-check"><input type="checkbox" name="q24" value="4"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(08)</span>
+    <span class="soma-texto">A invasão dos hicsos no Egito (aprox. 1750 a.C.) enfraqueceu o domínio egípcio sobre a Núbia.</span>
+    <span class="soma-check"><input type="checkbox" name="q24" value="8"></span>
+  </div>
+  <div class="soma-bloco">
+    <span class="soma-numero">(16)</span>
+    <span class="soma-texto">Egípcios e núbios nunca tiveram nenhum contato cultural ou comercial entre si.</span>
+    <span class="soma-check"><input type="checkbox" name="q24" value="16"></span>
+  </div>
+  <div class="soma-total">
+    Soma das proposições corretas: <input type="number" class="soma-input" id="q24-soma" readonly>
+  </div>
+</div>
+
+<!-- Q25 - Múltipla Escolha -->
+<div class="questao" data-tipo="mc" data-id="q25">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 25</span>
+    <span class="tipo-badge badge-mc">Múltipla Escolha</span>
+  </div>
+  <div class="enunciado">Sobre as <strong>dinastias chinesas</strong>, é <strong>correto</strong> afirmar que a sequência foi:</div>
+  <ul class="alternativas">
+    <li class="alternativa" data-q="q25" data-alt="a"><input type="radio" name="q25"> a) Han, Qin, Zhou, Shang, Xia.</li>
+    <li class="alternativa" data-q="q25" data-alt="b"><input type="radio" name="q25"> b) Xia, Shang, Zhou, Qin, Han.</li>
+    <li class="alternativa" data-q="q25" data-alt="c"><input type="radio" name="q25"> c) Qin, Han, Xia, Shang, Zhou.</li>
+    <li class="alternativa" data-q="q25" data-alt="d"><input type="radio" name="q25"> d) Zhou, Xia, Han, Shang, Qin.</li>
+  </ul>
+</div>
+
+<!-- Q26 - Discursiva -->
+<div class="questao" data-tipo="disc" data-id="q26">
+  <div class="questao-header">
+    <span class="questao-num">QUESTÃO 26</span>
+    <span class="tipo-badge badge-disc">Discursiva</span>
+  </div>
+  <div class="enunciado">Os <strong>Vedas</strong> são os livros sagrados dos indianos, escritos em sânscrito. Explique como eles serviam para justificar a divisão da sociedade indiana em castas.</div>
+  <textarea class="discursiva-area" name="q26" placeholder="Escreva sua resposta aqui..."></textarea>
+  <div class="discursiva-aviso">⚠️ Esta questão será corrigida manualmente.</div>
+</div>
+
+<!-- ENCERRAR -->
+<div class="botoes-acao">
+  <button class="btn btn-vermelho" id="btn-encerrar" onclick="encerrarSimulado()">🔒 Encerrar Simulado</button>
+</div>
+
+<!-- RESULTADO -->
+<div class="resultado" id="resultado">
+  <h2>SIMULADO ENCERRADO</h2>
+  <p>Suas respostas foram travadas. Apresente este código para sua mãe conferir o desempenho:</p>
+  <div class="codigo-sim" id="codigo-sim">SIM-XX-YY</div>
+  <div class="resultado-info">
+    📋 As <strong>questões discursivas</strong> (4, 9, 14, 22 e 26) precisam ser corrigidas manualmente.<br>
+    📖 Veja abaixo o <strong>gabarito comentado</strong> das questões objetivas.
+  </div>
+</div>
+
+<!-- GABARITO -->
+<div class="gabarito-secao" id="gabarito">
+  <h2 class="gabarito-titulo">📖 Gabarito Comentado</h2>
+  <div id="gabarito-conteudo"></div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'historia_cap5_6_simulado_v1';
+let estado = {
+  respostas: {},
+  somatorios: {},
+  encerrado: false,
+  codigo: null,
+  ultimoSalvo: null
+};
+
+// GABARITO
+const gabarito = {
+  q1:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — o Nilo tinha papel central na agricultura, não só no comércio.',
+    b:'CORRETA — as cheias regulares fertilizavam o solo e permitiam o cultivo numa região desértica.',
+    c:'INCORRETA — o Nilo era valorizado como dádiva, não como obstáculo.',
+    d:'INCORRETA — o Nilo tinha funções religiosas, econômicas e agrícolas, todas combinadas.'
+  }},
+  q2:{tipo:'vf',correta:{I:'V',II:'V',III:'F',IV:'F'},expl:{
+    I:'V — o faraó era visto como a personificação dos deuses na Terra.',
+    II:'V — os escribas dominavam a escrita e faziam todos os registros oficiais.',
+    III:'F — os camponeses (felás) eram a maior parte da população, mas tinham pouco prestígio social.',
+    IV:'F — a sociedade egípcia era hereditária, com pouquíssima mobilidade social.'
+  }},
+  q3:{tipo:'soma',correta:23,corretas:[1,2,4,16],expl:{
+    1:'CORRETA (01) — egípcios eram politeístas.',
+    2:'CORRETA (02) — antropozoomorfismo combina humano + animal.',
+    4:'CORRETA (04) — a mumificação preservava o corpo para a vida após a morte.',
+    8:'INCORRETA (08) — o Livro dos Mortos era um guia da alma no mundo dos mortos, não um manual civil.',
+    16:'CORRETA (16) — Anúbis, com cabeça de chacal, levava as almas ao julgamento.'
+  },somaCorreta:'01+02+04+16 = 23'},
+  q4:{tipo:'disc',modelo:'Teocracia é uma forma de governo ligada à religião (do grego "teo" = divino e "cracia" = poder). O antigo Egito é classificado como teocracia porque o faraó era considerado a personificação dos deuses na Terra — ou seja, ele era ao mesmo tempo líder político e religioso, e seu poder vinha do divino.'},
+  q5:{tipo:'corr',correta:{a:'4',b:'1',c:'2',d:'3'},expl:'a→4 (Anúbis, chacal, julgamento); b→1 (Osíris, irmão/esposo de Ísis, assassinado); c→2 (Ísis, juntou o corpo de Osíris); d→3 (Hórus, falcão, filho de Osíris e Ísis).'},
+  q6:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — Núbia não significa "terra dos deuses".',
+    b:'CORRETA — "Núbia" significa "terra do ouro", devido à grande quantidade desse metal.',
+    c:'INCORRETA — não tem relação com os faraós egípcios na origem do nome.',
+    d:'INCORRETA — pirâmides existem na Núbia, mas o nome vem do ouro.'
+  }},
+  q7:{tipo:'vf',correta:{I:'F',II:'V',III:'V',IV:'F'},expl:{
+    I:'F — a escravidão na Núbia era diferente, permitia integração à sociedade.',
+    II:'V — geralmente eram prisioneiros de guerra.',
+    III:'V — os escravizados na Núbia podiam alcançar posições importantes na política ou administração.',
+    IV:'F — havia integração possível, mas isso não significa ausência de desigualdade social.'
+  }},
+  q8:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — os cuxitas conquistaram o Egito entre os séculos VIII e VII a.C.',
+    b:'CORRETA — os cuxitas conquistaram o Egito e fundaram a XXV dinastia, dos faraós negros.',
+    c:'INCORRETA — havia contato comercial e cultural intenso.',
+    d:'INCORRETA — a capital final foi Méroe; Cartum é atual capital do Sudão, não do Egito.'
+  }},
+  q9:{tipo:'disc',modelo:'As candaces eram as rainhas-mãe ou matriarcas da realeza núbia. Assumiam funções de liderança no governo de Méroe e podiam exercer cargos administrativos, militares, religiosos, além de gerenciar o comércio e as relações com outros reinos. Eram símbolos do poder feminino na Antiguidade africana.'},
+  q10:{tipo:'soma',correta:23,corretas:[1,2,4,16],expl:{
+    1:'CORRETA (01) — rios Huang Ho (Amarelo), Yang-tsé (Azul) e Si-kiang (Vermelho).',
+    2:'CORRETA (02) — dinastias eram períodos de governo de uma mesma família.',
+    4:'CORRETA (04) — a Muralha começou na Dinastia Qin para conter invasões do norte.',
+    8:'INCORRETA (08) — Confúcio foi filósofo, não faraó (e faraó era egípcio, não chinês).',
+    16:'CORRETA (16) — agricultura era a principal atividade, com arroz e painço.',
+    32:'INCORRETA (32) — os chineses valorizavam muito a educação e havia escolas públicas.'
+  },somaCorreta:'01+02+04+16 = 23'},
+  q11:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — os chineses fizeram diversas invenções importantes.',
+    b:'CORRETA — dominó, sorvete, papel, bússola, sismógrafo, pólvora, acupuntura e mais.',
+    c:'INCORRETA — a tecnologia chinesa foi original, não cópia.',
+    d:'INCORRETA — eles inventaram instrumentos científicos e médicos, não apenas musicais.'
+  }},
+  q12:{tipo:'vf',correta:{I:'V',II:'V',III:'V',IV:'F'},expl:{
+    I:'V — Confúcio viveu de 551 a.C. a 479 a.C.',
+    II:'V — o confucionismo prega que não existem deuses.',
+    III:'V — sinceridade, moderação, justiça e fidelidade são pilares.',
+    IV:'F — as ideias de Confúcio foram adotadas como doutrina oficial pela Dinastia Han.'
+  }},
+  q13:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — surgiram por volta de 2500 a.C. no vale do rio Indo, não no Nilo.',
+    b:'CORRETA — Harappa e Mohenjo-Daro, no vale do Indo, dependiam da agricultura.',
+    c:'INCORRETA — não foram fundadas pelos egípcios.',
+    d:'INCORRETA — eram cidades agrícolas, não nômades.'
+  }},
+  q14:{tipo:'disc',modelo:'O sistema de castas era a forma de organização social da civilização indiana, justificada pelos Vedas (livros sagrados) e ligada à crença na reencarnação. Quem nascia em uma casta não podia mudar para outra. As principais castas eram: brâmanes (sacerdotes, no topo), xátrias (nobres guerreiros), vaixás (agricultores, artesãos e comerciantes) e sudras (trabalhadores servis). Fora do sistema havia os dalits (intocáveis), considerados impuros, sem direitos, que faziam serviços como limpar esgotos e não podiam ser tocados por membros de outras castas.'},
+  q15:{tipo:'corr',correta:{a:'3',b:'1',c:'2'},expl:'a→3 (Shiva, o destruidor); b→1 (Brahma, o criador); c→2 (Vishnu, o conservador).'},
+  q16:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — Confúcio foi filósofo chinês, não fundador do budismo.',
+    b:'CORRETA — Sidarta Gautama, o Buda, era príncipe e renunciou ao trono.',
+    c:'INCORRETA — Brahma é deus hindu, não fundador histórico do budismo.',
+    d:'INCORRETA — Champollion foi quem decifrou os hieróglifos egípcios.'
+  }},
+  q17:{tipo:'vf',correta:{I:'V',II:'V',III:'F',IV:'V'},expl:{
+    I:'V — o carma é o resultado das ações em vidas anteriores.',
+    II:'V — o Ganges é sagrado para os hindus.',
+    III:'F — o budismo defende que todos, inclusive castas inferiores, podem se libertar.',
+    IV:'V — o nirvana é o estado de paz, pureza e libertação alcançado pela meditação.'
+  }},
+  q18:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — não continha mapas, mas inscrições em três escritas.',
+    b:'CORRETA — o mesmo texto em três escritas permitiu decifrar os hieróglifos.',
+    c:'INCORRETA — não era uma lista de faraós.',
+    d:'INCORRETA — não tinha função mágica.'
+  }},
+  q19:{tipo:'soma',correta:23,corretas:[1,2,4,16],expl:{
+    1:'CORRETA (01) — Reino de Axum surgiu por volta do séc. I d.C. na atual Etiópia.',
+    2:'CORRETA (02) — em 335 d.C., os axumitas tomaram Méroe, fim de Kush.',
+    4:'CORRETA (04) — rei Ezana se converteu ao cristianismo no séc. IV.',
+    8:'INCORRETA (08) — Axum mantinha trocas com Índia e China.',
+    16:'CORRETA (16) — as onze igrejas esculpidas em rocha na Etiópia são Patrimônio da Unesco.'
+  },somaCorreta:'01+02+04+16 = 23'},
+  q20:{tipo:'mc',correta:'a',expl:{
+    a:'CORRETA — taoismo, budismo e confucionismo.',
+    b:'INCORRETA — o hinduísmo é indiano, não chinês.',
+    c:'INCORRETA — o cristianismo não estava entre as principais religiões chinesas antigas.',
+    d:'INCORRETA — falta o taoismo, e o cristianismo não era central.'
+  }},
+  q21:{tipo:'vf',correta:{I:'V',II:'V',III:'F'},expl:{
+    I:'V — a Rota da Seda ligava Extremo Oriente ao continente europeu via Ásia do Sul.',
+    II:'V — havia trocas comerciais e culturais entre os povos.',
+    III:'F — havia rotas terrestres pela Ásia e algumas marítimas pelo Oceano Índico (não Atlântico).'
+  }},
+  q22:{tipo:'disc',modelo:'Heródoto chegou a essa conclusão porque viu que toda a vida do Egito dependia do Nilo. Em uma região quase totalmente desértica, era o rio que tornava possível a agricultura: suas cheias regulares (julho a setembro) inundavam as margens e depositavam sedimentos que fertilizavam o solo, permitindo o plantio. Sem o Nilo, não haveria como o povo egípcio se fixar e prosperar naquela região — daí a ideia de que o Egito era um "presente" do rio.'},
+  q23:{tipo:'mc',correta:'a',expl:{
+    a:'CORRETA — na Núbia, mulheres reais podiam ser rainhas, sacerdotisas, e candaces tinham funções políticas, militares e religiosas.',
+    b:'INCORRETA — durante a Dinastia Han, a escola era apenas para meninos.',
+    c:'INCORRETA — o sistema de castas atingia também as mulheres de formas desiguais.',
+    d:'INCORRETA — em nenhuma das civilizações antigas estudadas as mulheres tinham os mesmos direitos políticos dos homens.'
+  }},
+  q24:{tipo:'soma',correta:15,corretas:[1,2,4,8],expl:{
+    1:'CORRETA (01) — Núbia cobiçada pelo ouro, marfim, pedras preciosas e localização estratégica.',
+    2:'CORRETA (02) — Egito ocupou a Núbia por volta de 2600 a.C.',
+    4:'CORRETA (04) — semelhanças culturais nos templos, pirâmides e hieróglifos.',
+    8:'CORRETA (08) — invasão dos hicsos enfraqueceu o domínio egípcio na Núbia.',
+    16:'INCORRETA (16) — havia, sim, intenso contato cultural e comercial entre os dois povos.'
+  },somaCorreta:'01+02+04+08 = 15'},
+  q25:{tipo:'mc',correta:'b',expl:{
+    a:'INCORRETA — ordem invertida.',
+    b:'CORRETA — Xia → Shang → Zhou → Qin → Han.',
+    c:'INCORRETA — ordem trocada.',
+    d:'INCORRETA — ordem trocada.'
+  }},
+  q26:{tipo:'disc',modelo:'Os Vedas são os livros sagrados dos indianos, escritos em sânscrito. A divisão da sociedade em castas foi baseada em uma interpretação dos Vedas, associada à crença na reencarnação. Segundo essa visão, a casta em que cada pessoa nascia era resultado de suas ações em vidas anteriores (carma), o que justificava religiosamente a hierarquia social. Acreditando que essa ordem era divina, a sociedade aceitava que existissem grupos superiores e inferiores e que ninguém pudesse mudar de casta — pois isso seria desafiar uma ordem sagrada.'}
+};
+
+// SALVAR ESTADO
+function salvarEstado(){
+  if(estado.encerrado) return;
+  const respostas = {};
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r=>{
+    respostas[r.name] = r.value || r.parentElement.parentElement.dataset.alt || true;
+  });
+  document.querySelectorAll('.alternativa.selecionada').forEach(a=>{
+    respostas[a.dataset.q] = a.dataset.alt;
+  });
+  document.querySelectorAll('input[type="checkbox"]:checked').forEach(c=>{
+    if(!respostas[c.name]) respostas[c.name]=[];
+    respostas[c.name].push(c.value);
+  });
+  document.querySelectorAll('textarea').forEach(t=>{
+    if(t.value) respostas[t.name]=t.value;
+  });
+  document.querySelectorAll('select').forEach(s=>{
+    if(s.value) respostas[s.name]=s.value;
+  });
+  estado.respostas = respostas;
+  estado.ultimoSalvo = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  atualizarTimestamp();
+}
+
+function atualizarTimestamp(){
+  if(estado.ultimoSalvo){
+    const d = new Date(estado.ultimoSalvo);
+    const fmt = d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('timestamp').textContent = 'Último salvamento: ' + fmt;
+  }
+}
+
+// CARREGAR ESTADO
+function carregarEstado(){
+  const salvo = localStorage.getItem(STORAGE_KEY);
+  if(!salvo) return;
+  try{
+    estado = JSON.parse(salvo);
+    Object.keys(estado.respostas||{}).forEach(nome=>{
+      const valor = estado.respostas[nome];
+      // múltipla escolha (q1, q6, q8 etc)
+      if(typeof valor==='string' && ['a','b','c','d','e'].includes(valor)){
+        const alt = document.querySelector(`.alternativa[data-q="${nome}"][data-alt="${valor}"]`);
+        if(alt){
+          alt.classList.add('selecionada');
+          const radio = alt.querySelector('input[type="radio"]');
+          if(radio) radio.checked = true;
+        }
+      }
+      // V/F (q2-I, q7-III etc)
+      else if(typeof valor==='string' && (valor==='V'||valor==='F')){
+        const radio = document.querySelector(`input[name="${nome}"][value="${valor}"]`);
+        if(radio) radio.checked = true;
+      }
+      // somatório (array)
+      else if(Array.isArray(valor)){
+        valor.forEach(v=>{
+          const cb = document.querySelector(`input[type="checkbox"][name="${nome}"][value="${v}"]`);
+          if(cb) cb.checked = true;
+        });
+        atualizarSoma(nome);
+      }
+      // discursiva
+      else if(typeof valor==='string' && valor.length>1 && !['V','F'].includes(valor)){
+        const ta = document.querySelector(`textarea[name="${nome}"]`);
+        if(ta) ta.value = valor;
+        const sel = document.querySelector(`select[name="${nome}"]`);
+        if(sel) sel.value = valor;
+      }
+    });
+    atualizarTimestamp();
+    if(estado.encerrado){
+      mostrarResultado();
+      travarTudo();
+    }
+  }catch(e){console.error('Erro ao carregar:',e)}
+}
+
+// SOMATÓRIO
+function atualizarSoma(nome){
+  const cbs = document.querySelectorAll(`input[type="checkbox"][name="${nome}"]:checked`);
+  let total = 0;
+  cbs.forEach(c=>total+=parseInt(c.value));
+  const input = document.getElementById(nome+'-soma');
+  if(input) input.value = total;
+}
+
+// SELECIONAR ALTERNATIVA (MC)
+document.querySelectorAll('.alternativa').forEach(alt=>{
+  alt.addEventListener('click',function(e){
+    if(estado.encerrado) return;
+    if(e.target.tagName!=='INPUT'){
+      const radio = this.querySelector('input[type="radio"]');
+      if(radio) radio.checked = true;
+    }
+    document.querySelectorAll(`.alternativa[data-q="${this.dataset.q}"]`).forEach(a=>a.classList.remove('selecionada'));
+    this.classList.add('selecionada');
+    salvarEstado();
+  });
+});
+
+// CHECKBOXES SOMA
+document.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+  cb.addEventListener('change',function(){
+    if(estado.encerrado){this.checked=!this.checked;return}
+    atualizarSoma(this.name);
+    salvarEstado();
+  });
+});
+
+// V/F
+document.querySelectorAll('input[type="radio"]').forEach(r=>{
+  if(r.value==='V'||r.value==='F'){
+    r.addEventListener('change',function(){
+      if(estado.encerrado){this.checked=false;return}
+      salvarEstado();
+    });
+  }
+});
+
+// TEXTAREA
+document.querySelectorAll('textarea').forEach(ta=>{
+  ta.addEventListener('input',function(){
+    if(estado.encerrado){this.value=estado.respostas[this.name]||'';return}
+    clearTimeout(this._t);
+    this._t = setTimeout(salvarEstado, 600);
+  });
+});
+
+// SELECTS CORRELAÇÃO
+document.querySelectorAll('select').forEach(s=>{
+  s.addEventListener('change',function(){
+    if(estado.encerrado){this.value=estado.respostas[this.name]||'';return}
+    salvarEstado();
+  });
+});
+
+// ENCERRAR
+function encerrarSimulado(){
+  if(estado.encerrado){alert('Simulado já encerrado.');return}
+  if(!confirm('Tem certeza que deseja encerrar? Após encerrar, não será possível alterar as respostas.')) return;
+  salvarEstado();
+  estado.encerrado = true;
+  // gerar código SIM-XX-YY
+  const acertos = calcularAcertos();
+  const totalObj = 21; // total de questões objetivas (não discursivas)
+  const xx = String(acertos).padStart(2,'0');
+  const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I e O
+  let yy = '';
+  for(let i=0;i<2;i++) yy += letras[Math.floor(Math.random()*letras.length)];
+  estado.codigo = `SIM-${xx}-${yy}`;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  mostrarResultado();
+  travarTudo();
+}
+
+function calcularAcertos(){
+  let acertos = 0;
+  Object.keys(gabarito).forEach(qid=>{
+    const g = gabarito[qid];
+    if(g.tipo==='disc') return; // não conta automaticamente
+    if(g.tipo==='mc'){
+      if(estado.respostas[qid]===g.correta) acertos++;
+    }
+    if(g.tipo==='vf'){
+      const subs = Object.keys(g.correta);
+      let todasCertas = true;
+      subs.forEach(s=>{
+        if(estado.respostas[`${qid}-${s}`]!==g.correta[s]) todasCertas=false;
+      });
+      if(todasCertas) acertos++;
+    }
+    if(g.tipo==='soma'){
+      const dadas = (estado.respostas[qid]||[]).map(Number).sort((a,b)=>a-b);
+      const certas = g.corretas.slice().sort((a,b)=>a-b);
+      if(JSON.stringify(dadas)===JSON.stringify(certas)) acertos++;
+    }
+    if(g.tipo==='corr'){
+      const subs = Object.keys(g.correta);
+      let todasCertas = true;
+      subs.forEach(s=>{
+        if(estado.respostas[`${qid}-${s}`]!==g.correta[s]) todasCertas=false;
+      });
+      if(todasCertas) acertos++;
+    }
+  });
+  return acertos;
+}
+
+function mostrarResultado(){
+  document.getElementById('codigo-sim').textContent = estado.codigo;
+  document.getElementById('resultado').classList.add('visivel');
+  document.getElementById('btn-encerrar').disabled = true;
+  document.getElementById('btn-encerrar').textContent = '🔒 Simulado Encerrado';
+  montarGabarito();
+  document.getElementById('gabarito').classList.add('visivel');
+}
+
+function travarTudo(){
+  document.querySelectorAll('.alternativa').forEach(a=>a.classList.add('disabled'));
+  document.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=true);
+}
+
+function montarGabarito(){
+  const cont = document.getElementById('gabarito-conteudo');
+  let html = '';
+  Object.keys(gabarito).forEach((qid,i)=>{
+    const g = gabarito[qid];
+    const num = qid.replace('q','');
+    html += `<div class="gabarito-item"><h4>Questão ${num}</h4>`;
+    if(g.tipo==='mc'){
+      Object.keys(g.expl).forEach(alt=>{
+        const cls = alt===g.correta ? 'resposta-correta' : 'resposta-errada';
+        html += `<div class="${cls}"><strong>${alt})</strong> ${g.expl[alt]}</div>`;
+      });
+    }
+    if(g.tipo==='vf'){
+      Object.keys(g.expl).forEach(rom=>{
+        html += `<div class="resposta-correta"><strong>${rom}.</strong> ${g.expl[rom]}</div>`;
+      });
+    }
+    if(g.tipo==='soma'){
+      Object.keys(g.expl).forEach(num=>{
+        const cls = g.corretas.includes(parseInt(num)) ? 'resposta-correta' : 'resposta-errada';
+        html += `<div class="${cls}">${g.expl[num]}</div>`;
+      });
+      html += `<div class="resposta-correta"><strong>Soma correta:</strong> ${g.somaCorreta}</div>`;
+    }
+    if(g.tipo==='corr'){
+      html += `<div class="resposta-correta">${g.expl}</div>`;
+    }
+    if(g.tipo==='disc'){
+      html += `<div class="aviso-discursiva"><strong>Resposta-modelo (para a mãe corrigir):</strong><br>${g.modelo}</div>`;
+    }
+    html += '</div>';
+  });
+  cont.innerHTML = html;
+}
+
+// EXPORTAR
+function exportarProgresso(){
+  const dados = JSON.stringify(estado, null, 2);
+  const blob = new Blob([dados], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `simulado_historia_cap5_6_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// IMPORTAR
+function importarProgresso(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const dados = JSON.parse(e.target.result);
+      estado = dados;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      location.reload();
+    }catch(err){alert('Arquivo inválido.')}
+  };
+  reader.readAsText(file);
+}
+
+// ZERAR
+function zerarProgresso(){
+  if(!confirm('Tem certeza? Todo seu progresso será perdido.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// INICIAR
+carregarEstado();
+</script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit de Estudos — História — Caps. 5 e 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papiro:#f4e9d0;
+  --papiro-claro:#faf2dc;
+  --papiro-escuro:#e8d9b5;
+  --tinta:#3d2817;
+  --tinta-suave:#5c3a1e;
+  --dourado:#c9a352;
+  --dourado-escuro:#9a7a30;
+  --vermelho:#a04030;
+  --verde:#3a7d5c;
+  --azul:#1e3a5f;
+  --roxo:#6b4a8f;
+  --laranja:#c47d3a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,var(--papiro) 0%,var(--papiro-claro) 100%);
+  color:var(--tinta);
+  line-height:1.6;
+  padding:20px;
+  min-height:100vh;
+}
+.container{max-width:850px;margin:0 auto}
+
+/* CABEÇALHO DO KIT */
+.kit-header{
+  background:linear-gradient(135deg,var(--azul) 0%,#2a4d7a 100%);
+  color:var(--papiro-claro);
+  padding:35px 30px;
+  border-radius:12px;
+  text-align:center;
+  margin-bottom:25px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(61,40,23,0.15);
+}
+.kit-header::before{
+  content:"𓂀 𓊪 𓆣 𓋹 𓍑 𓎟";
+  position:absolute;
+  top:10px;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:1.5em;
+  color:var(--dourado);
+  opacity:0.4;
+  letter-spacing:8px;
+}
+.materia-badge{
+  display:inline-block;
+  background:var(--vermelho);
+  color:white;
+  padding:6px 18px;
+  border-radius:25px;
+  font-size:0.85em;
+  font-weight:600;
+  letter-spacing:2px;
+  margin-bottom:15px;
+  margin-top:20px;
+}
+.kit-header h1{
+  font-family:'Cinzel',serif;
+  font-size:2em;
+  letter-spacing:3px;
+  margin-bottom:10px;
+  color:var(--dourado);
+}
+.kit-header .subtitulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3em;
+  font-style:italic;
+  margin-bottom:5px;
+}
+.kit-header .capitulos{
+  font-size:0.95em;
+  color:var(--papiro);
+  margin-top:8px;
+}
+
+/* SEÇÃO ORDEM DE ESTUDO */
+.ordem-estudo{
+  background:var(--papiro-claro);
+  border:2px solid var(--dourado);
+  border-radius:12px;
+  padding:25px;
+  margin-bottom:25px;
+}
+.ordem-estudo h2{
+  font-family:'Cinzel',serif;
+  color:var(--azul);
+  font-size:1.3em;
+  margin-bottom:15px;
+  text-align:center;
+}
+.cronograma{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+.etapa{
+  background:white;
+  border:1px solid var(--papiro-escuro);
+  padding:10px 16px;
+  border-radius:25px;
+  font-size:0.9em;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.etapa-num{
+  background:var(--dourado);
+  color:white;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:0.85em;
+}
+.seta{
+  align-self:center;
+  color:var(--dourado-escuro);
+  font-size:1.2em;
+  font-weight:700;
+}
+
+/* GRID DE MATERIAIS */
+.materiais-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  margin-bottom:25px;
+}
+.material-card{
+  background:white;
+  border:1px solid var(--papiro-escuro);
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  text-decoration:none;
+  color:inherit;
+  box-shadow:0 3px 8px rgba(61,40,23,0.06);
+}
+.material-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(61,40,23,0.15);
+  border-color:var(--dourado);
+}
+.material-card .topo-decorativo{
+  height:6px;
+  background:var(--dourado);
+  margin:-25px -25px 20px;
+}
+.material-card.leitura .topo-decorativo{background:var(--verde)}
+.material-card.quiz .topo-decorativo{background:var(--laranja)}
+.material-card.resumo .topo-decorativo{background:var(--roxo)}
+.material-card.simulado .topo-decorativo{background:var(--vermelho)}
+
+.material-icon{
+  font-size:2.5em;
+  margin-bottom:10px;
+}
+.material-card h3{
+  font-family:'Cinzel',serif;
+  color:var(--azul);
+  font-size:1.15em;
+  margin-bottom:8px;
+  letter-spacing:1px;
+}
+.material-card p{
+  font-size:0.88em;
+  color:var(--tinta-suave);
+  margin-bottom:15px;
+  flex:1;
+}
+.material-btn{
+  background:var(--azul);
+  color:white;
+  padding:9px 22px;
+  border-radius:25px;
+  font-size:0.85em;
+  font-weight:600;
+  display:inline-block;
+  margin-top:auto;
+  letter-spacing:0.5px;
+}
+.material-card:hover .material-btn{background:var(--vermelho)}
+
+.ordem-num{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:var(--papiro-escuro);
+  color:var(--tinta);
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cinzel',serif;
+  font-weight:700;
+  font-size:0.9em;
+}
+
+/* DICA PARA A MÃE */
+.dica-mae{
+  background:var(--papiro-claro);
+  border-left:5px solid var(--vermelho);
+  padding:20px 22px;
+  border-radius:8px;
+  margin-bottom:20px;
+  font-size:0.9em;
+}
+.dica-mae h3{
+  font-family:'Cinzel',serif;
+  color:var(--vermelho);
+  font-size:1em;
+  margin-bottom:8px;
+  letter-spacing:1px;
+}
+.dica-mae p{line-height:1.65}
+
+/* RODAPÉ */
+.rodape{
+  text-align:center;
+  padding:20px;
+  color:var(--tinta-suave);
+  font-size:0.85em;
+  font-style:italic;
+  font-family:'Cormorant Garamond',serif;
+  border-top:1px solid var(--papiro-escuro);
+  margin-top:15px;
+}
+
+@media(max-width:600px){
+  .kit-header h1{font-size:1.5em}
+  .cronograma{flex-direction:column}
+  .seta{transform:rotate(90deg)}
+  .materiais-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- CABEÇALHO -->
+<div class="kit-header">
+  <div class="materia-badge">HISTÓRIA — 7º ANO</div>
+  <h1>EGITO, NÚBIA, CHINA E ÍNDIA</h1>
+  <div class="subtitulo">Pergaminho Antigo &amp; Hieróglifos</div>
+  <div class="capitulos">Capítulos 5 e 6 — Livro Callis História</div>
+</div>
+
+<!-- ORDEM DE ESTUDO -->
+<div class="ordem-estudo">
+  <h2>📜 Ordem sugerida de estudo</h2>
+  <div class="cronograma">
+    <div class="etapa"><span class="etapa-num">1</span> Leitura Guiada</div>
+    <span class="seta">→</span>
+    <div class="etapa"><span class="etapa-num">2</span> Quiz</div>
+    <span class="seta">→</span>
+    <div class="etapa"><span class="etapa-num">3</span> Resumo</div>
+    <span class="seta">→</span>
+    <div class="etapa"><span class="etapa-num">4</span> Simulado</div>
+  </div>
+</div>
+
+<!-- GRID DOS 4 MATERIAIS -->
+<div class="materiais-grid">
+
+  <a href="leitura_guiada.html" class="material-card leitura">
+    <div class="topo-decorativo"></div>
+    <div class="ordem-num">1</div>
+    <div class="material-icon">📖</div>
+    <h3>LEITURA GUIADA</h3>
+    <p>10 blocos interativos com perguntas e respostas-modelo, cobrindo todo o conteúdo dos capítulos.</p>
+    <span class="material-btn">Começar leitura</span>
+  </a>
+
+  <a href="quiz.html" class="material-card quiz">
+    <div class="topo-decorativo"></div>
+    <div class="ordem-num">2</div>
+    <div class="material-icon">✏️</div>
+    <h3>QUIZ</h3>
+    <p>15 questões de múltipla escolha para testar o que aprendeu nos dois capítulos. Gera código MED.</p>
+    <span class="material-btn">Fazer quiz</span>
+  </a>
+
+  <a href="resumo.html" class="material-card resumo">
+    <div class="topo-decorativo"></div>
+    <div class="ordem-num">3</div>
+    <div class="material-icon">📚</div>
+    <h3>RESUMO</h3>
+    <p>Resumo visual organizado por civilização (Egito, Núbia, China, Índia), com glossário e pegadinhas.</p>
+    <span class="material-btn">Revisar</span>
+  </a>
+
+  <a href="simulado.html" class="material-card simulado">
+    <div class="topo-decorativo"></div>
+    <div class="ordem-num">4</div>
+    <div class="material-icon">🎯</div>
+    <h3>SIMULADO</h3>
+    <p>26 questões no estilo da prova: múltipla escolha, V/F com romanos, somatório UFPR, discursivas e correlação.</p>
+    <span class="material-btn">Iniciar simulado</span>
+  </a>
+
+</div>
+
+<!-- DICA PARA A MÃE -->
+<div class="dica-mae">
+  <h3>💡 PARA A MÃE</h3>
+  <p>Este kit cobre os <strong>Capítulos 5 e 6</strong> do livro de História. Sugiro reservar pelo menos <strong>2 sessões de estudo</strong>: na primeira, fazer a <strong>Leitura Guiada</strong> e o <strong>Quiz</strong>; na segunda, revisar com o <strong>Resumo</strong> e aplicar o <strong>Simulado</strong>. As questões discursivas do Simulado (nº 4, 9, 14, 22 e 26) precisam de sua correção manual — o gabarito-modelo aparece após o encerramento. Os códigos <strong>MED-XX-YY</strong> (Quiz) e <strong>SIM-XX-YY</strong> (Simulado) permitem que você confira o desempenho sem precisar revisar tudo: o <strong>XX</strong> indica o número de acertos nas questões objetivas.</p>
+</div>
+
+<div class="rodape">
+  ✦ Kit de Estudos · 7º ano · História ✦
+</div>
+
+</div>
+</body>
+</html>

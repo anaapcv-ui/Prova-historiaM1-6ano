@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📜 Leitura Guiada — Egito, Núbia, China e Índia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papiro:#f4e9d0;
+  --papiro-claro:#faf2dc;
+  --papiro-escuro:#e8d9b5;
+  --tinta:#3d2817;
+  --tinta-suave:#5c3a1e;
+  --dourado:#c9a352;
+  --dourado-escuro:#9a7a30;
+  --vermelho:#a04030;
+  --vermelho-bg:#f5e0db;
+  --verde:#3a7d5c;
+  --verde-bg:#dfeae0;
+  --azul:#3a5a7d;
+  --azul-bg:#dde4ec;
+  --cinza:#7a6b55;
+  --cinza-bg:#ede4d0;
+  --sombra:0 2px 14px rgba(61,40,23,0.12);
+  --sombra-card:0 4px 20px rgba(61,40,23,0.15);
+  --raio:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--papiro);
+  background-image:
+    radial-gradient(ellipse at top left, rgba(201,163,82,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(160,64,48,0.06) 0%, transparent 50%);
+  font-family:'Inter',sans-serif;
+  color:var(--tinta);
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+/* HEADER estilo papiro selado */
+.header{
+  background:linear-gradient(135deg,#3a7d5c 0%,#2c5d44 100%);
+  color:#f4e9d0;
+  padding:30px 20px 26px;
+  text-align:center;
+  position:relative;
+  border-bottom:6px double var(--dourado);
+}
+.header::before{
+  content:'𓂀';
+  position:absolute;
+  top:8px;left:50%;transform:translateX(-50%);
+  font-size:24px;color:var(--dourado);opacity:0.5;
+}
+.header h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(20px,4.5vw,30px);
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:6px;
+}
+.header .subt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(14px,2.5vw,17px);
+  font-style:italic;
+  opacity:0.95;
+}
+
+/* PROGRESS */
+.progress-container{
+  background:var(--papiro-claro);
+  border-bottom:2px solid var(--dourado);
+  padding:14px 20px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:var(--sombra);
+}
+.progress-info{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;font-size:13px;font-weight:600;color:var(--tinta-suave);
+  font-family:'Cinzel',serif;letter-spacing:1px;
+}
+.progress-bar{
+  height:10px;background:var(--papiro-escuro);
+  border-radius:5px;overflow:hidden;
+  border:1px solid var(--dourado-escuro);
+}
+.progress-fill{
+  height:100%;border-radius:5px;transition:width 0.5s ease;
+  background:linear-gradient(90deg,var(--dourado),#e2c070,var(--dourado));
+  width:0%;
+}
+.progress-blocos{
+  display:flex;gap:4px;margin-top:10px;justify-content:center;flex-wrap:wrap;
+}
+.progress-dot{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  background:var(--papiro-escuro);color:var(--cinza);
+  border:2px solid var(--cinza);
+  transition:all 0.3s;
+}
+.progress-dot.atual{background:var(--dourado);color:#fff;border-color:var(--dourado-escuro);}
+.progress-dot.feito{background:var(--verde);color:#fff;border-color:var(--verde);}
+
+/* SAVE PANEL */
+.save-panel{
+  background:var(--papiro-claro);
+  border:2px dashed var(--dourado);
+  border-radius:var(--raio);
+  padding:12px 14px;margin:16px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  font-size:12px;
+}
+.save-panel .status{flex:1;min-width:160px;color:var(--tinta-suave);}
+.save-panel button{
+  background:var(--tinta);color:var(--papiro);
+  border:none;padding:6px 12px;border-radius:4px;
+  font-size:11px;cursor:pointer;font-weight:600;
+  font-family:'Inter',sans-serif;
+}
+.save-panel button:hover{background:var(--vermelho);}
+.save-panel button.zerar{background:var(--vermelho);}
+
+/* CONTAINER */
+.container{max-width:820px;margin:0 auto;padding:8px 16px;}
+
+/* INTRO */
+.intro{
+  background:var(--papiro-claro);
+  border:1px solid var(--dourado);
+  border-left:6px solid var(--dourado);
+  padding:18px 22px;border-radius:var(--raio);
+  margin-bottom:20px;box-shadow:var(--sombra);
+}
+.intro h2{
+  font-family:'Cinzel',serif;
+  color:var(--tinta);font-size:18px;margin-bottom:8px;
+  letter-spacing:1px;
+}
+.intro p{font-size:14px;line-height:1.6;color:var(--tinta-suave);}
+
+/* BLOCO */
+.bloco{
+  background:var(--papiro-claro);
+  border:1px solid var(--dourado-escuro);
+  border-radius:var(--raio);
+  margin-bottom:18px;
+  overflow:hidden;
+  box-shadow:var(--sombra-card);
+  position:relative;
+}
+.bloco::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--dourado),var(--vermelho),var(--dourado));
+}
+.bloco.bloqueado{opacity:0.55;pointer-events:none;}
+.bloco.bloqueado .bloco-conteudo{display:none;}
+.bloco.bloqueado .bloco-header{cursor:not-allowed;}
+
+.bloco-header{
+  background:linear-gradient(135deg,var(--papiro-escuro) 0%,var(--papiro-claro) 100%);
+  padding:16px 20px;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:2px solid var(--dourado);
+}
+.bloco-numero{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--vermelho);color:var(--papiro);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:900;font-size:18px;
+  border:2px solid var(--dourado);
+  flex-shrink:0;
+}
+.bloco.feito .bloco-numero{background:var(--verde);}
+.bloco-titulo{flex:1;}
+.bloco-titulo h3{
+  font-family:'Cinzel',serif;
+  font-size:clamp(15px,3vw,18px);
+  color:var(--tinta);letter-spacing:0.5px;
+  margin-bottom:2px;
+}
+.bloco-titulo .meta{font-size:12px;color:var(--cinza);font-style:italic;}
+.bloco-status{
+  font-size:20px;color:var(--cinza);
+}
+.bloco.feito .bloco-status{color:var(--verde);}
+
+.bloco-conteudo{padding:20px 22px;}
+
+/* TEXTO EXPLICATIVO */
+.texto-bloco{
+  background:#fff;
+  border-left:4px solid var(--dourado);
+  padding:16px 18px;border-radius:4px;
+  margin-bottom:18px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;line-height:1.75;
+  color:var(--tinta);
+}
+.texto-bloco p{margin-bottom:10px;}
+.texto-bloco p:last-child{margin-bottom:0;}
+.texto-bloco strong{color:var(--vermelho);font-weight:700;}
+.texto-bloco em{color:var(--dourado-escuro);font-style:italic;font-weight:600;}
+
+/* PERGUNTAS */
+.pergunta{
+  background:var(--azul-bg);
+  border:1px solid var(--azul);
+  border-radius:var(--raio);
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.pergunta-num{
+  font-family:'Cinzel',serif;
+  font-size:12px;color:var(--azul);font-weight:700;
+  letter-spacing:1px;margin-bottom:6px;
+}
+.pergunta-texto{
+  font-size:14px;color:var(--tinta);
+  margin-bottom:10px;line-height:1.5;font-weight:500;
+}
+.pergunta textarea{
+  width:100%;min-height:70px;padding:10px;
+  border:1px solid var(--cinza);border-radius:4px;
+  font-family:'Inter',sans-serif;font-size:14px;
+  background:#fff;color:var(--tinta);resize:vertical;
+}
+.pergunta textarea:focus{outline:2px solid var(--dourado);border-color:var(--dourado);}
+
+/* BOTÃO CONFERIR */
+.btn-conferir{
+  display:block;width:100%;
+  background:var(--cinza);color:#fff;
+  border:none;padding:12px;border-radius:var(--raio);
+  font-family:'Cinzel',serif;font-weight:700;font-size:15px;
+  letter-spacing:1.5px;cursor:not-allowed;
+  margin-top:10px;transition:all 0.3s;
+}
+.btn-conferir.ativo{
+  background:var(--vermelho);cursor:pointer;
+  box-shadow:0 2px 8px rgba(160,64,48,0.4);
+}
+.btn-conferir.ativo:hover{background:#8a3325;transform:translateY(-1px);}
+
+/* RESPOSTAS MODELO */
+.respostas-modelo{display:none;margin-top:16px;}
+.respostas-modelo.show{display:block;}
+.resposta-card{
+  background:var(--verde-bg);
+  border:1px solid var(--verde);
+  border-left:5px solid var(--verde);
+  padding:12px 14px;border-radius:4px;
+  margin-bottom:10px;
+}
+.resposta-card .label{
+  font-family:'Cinzel',serif;font-size:11px;
+  color:var(--verde);font-weight:700;
+  letter-spacing:1px;margin-bottom:4px;
+}
+.resposta-card .resp{font-size:14px;line-height:1.55;color:var(--tinta);}
+
+/* AUTOAVALIAÇÃO */
+.autoavaliacao{
+  background:var(--papiro-escuro);
+  border:1px solid var(--dourado);
+  border-radius:var(--raio);
+  padding:14px;margin-top:14px;text-align:center;
+}
+.autoavaliacao .pergunta-final{
+  font-family:'Cinzel',serif;font-size:13px;
+  color:var(--tinta);margin-bottom:10px;
+  letter-spacing:0.5px;
+}
+.autoavaliacao .botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.autoavaliacao button{
+  padding:8px 16px;border:2px solid;border-radius:20px;
+  background:#fff;cursor:pointer;font-weight:600;font-size:13px;
+  font-family:'Inter',sans-serif;transition:all 0.2s;
+}
+.btn-acertei{color:var(--verde);border-color:var(--verde);}
+.btn-acertei:hover,.btn-acertei.selecionado{background:var(--verde);color:#fff;}
+.btn-revisar{color:var(--vermelho);border-color:var(--vermelho);}
+.btn-revisar:hover,.btn-revisar.selecionado{background:var(--vermelho);color:#fff;}
+
+/* PEGADINHAS */
+.pegadinhas{
+  background:var(--vermelho-bg);
+  border:2px solid var(--vermelho);
+  border-radius:var(--raio);
+  padding:20px;margin:20px 0;
+  box-shadow:var(--sombra-card);
+}
+.pegadinhas h3{
+  font-family:'Cinzel',serif;
+  color:var(--vermelho);font-size:18px;
+  text-align:center;margin-bottom:14px;
+  letter-spacing:1px;
+}
+.pegadinhas ol{padding-left:20px;}
+.pegadinhas li{
+  margin-bottom:10px;font-size:14px;
+  line-height:1.55;color:var(--tinta);
+}
+.pegadinhas li strong{color:var(--vermelho);}
+
+/* RESUMO FINAL */
+.resumo-final{
+  background:var(--papiro-claro);
+  border:2px solid var(--dourado);
+  border-radius:var(--raio);
+  padding:20px;margin-top:20px;
+  text-align:center;
+  display:none;
+}
+.resumo-final.show{display:block;}
+.resumo-final h3{
+  font-family:'Cinzel',serif;color:var(--tinta);
+  font-size:18px;margin-bottom:10px;letter-spacing:1px;
+}
+.resumo-stats{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  margin-top:12px;
+}
+.stat-box{
+  background:#fff;border:1px solid var(--dourado);
+  padding:10px 16px;border-radius:6px;min-width:100px;
+}
+.stat-box .num{
+  font-family:'Cinzel',serif;font-size:24px;
+  font-weight:900;color:var(--vermelho);
+}
+.stat-box .label{font-size:11px;color:var(--cinza);text-transform:uppercase;letter-spacing:1px;}
+
+/* TABELA TÓPICO → BLOCO */
+.tabela-cobertura{
+  background:var(--papiro-claro);
+  border:1px solid var(--dourado);
+  border-radius:var(--raio);
+  padding:18px;margin:20px 0;
+}
+.tabela-cobertura h3{
+  font-family:'Cinzel',serif;color:var(--tinta);
+  font-size:16px;margin-bottom:12px;letter-spacing:1px;
+  text-align:center;
+}
+.tabela-cobertura table{width:100%;border-collapse:collapse;font-size:13px;}
+.tabela-cobertura th{
+  background:var(--tinta);color:var(--papiro);
+  padding:8px 10px;text-align:left;
+  font-family:'Cinzel',serif;letter-spacing:0.5px;
+}
+.tabela-cobertura td{
+  padding:8px 10px;border-bottom:1px solid var(--dourado);
+  color:var(--tinta-suave);
+}
+.tabela-cobertura tr:last-child td{border-bottom:none;}
+
+.input-import{display:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📜 LEITURA GUIADA — HISTÓRIA</h1>
+  <div class="subt">Capítulos 5 e 6 — Egito, Núbia, China e Índia · 7º ano</div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-info">
+    <span>📍 PROGRESSO</span>
+    <span id="progPercent">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  <div class="progress-blocos" id="progDots"></div>
+</div>
+
+<div class="save-panel">
+  <span class="status" id="saveStatus">💾 Aguardando primeiro salvamento…</span>
+  <button onclick="exportar()">📥 Exportar</button>
+  <button onclick="document.getElementById('imp').click()">📤 Importar</button>
+  <input type="file" id="imp" class="input-import" accept=".json" onchange="importar(event)">
+  <button class="zerar" onclick="zerar()">🗑️ Zerar tudo</button>
+</div>
+
+<div class="container">
+
+<div class="intro">
+  <h2>✨ Jovem aprendiz, bem-vindo(a) à sua jornada!</h2>
+  <p>Você vai explorar quatro civilizações antigas que floresceram às margens de grandes rios: o <strong>Egito</strong> com o Nilo, a <strong>Núbia</strong> também com o Nilo, a <strong>China</strong> com seus rios Amarelo, Azul e Vermelho, e a <strong>Índia</strong> com o Indo e o Ganges. São <strong>10 blocos</strong> que se desbloqueiam um por um. Em cada bloco: leia o texto, responda com suas palavras, confira sua resposta e marque sua autoavaliação. No final, você encontra <strong>10 pegadinhas</strong> que costumam aparecer nas provas!</p>
+</div>
+
+<!-- Os blocos serão inseridos pelo JS -->
+<div id="blocos-container"></div>
+
+<div class="tabela-cobertura" id="tabelaCobertura" style="display:none;">
+  <h3>🗺️ Mapa dos Tópicos</h3>
+  <table>
+    <thead><tr><th>Tópico</th><th>Bloco</th></tr></thead>
+    <tbody>
+      <tr><td>Localização do Egito e o rio Nilo</td><td>Bloco 1</td></tr>
+      <tr><td>Faraó, teocracia e unificação do Egito</td><td>Bloco 2</td></tr>
+      <tr><td>Sociedade egípcia (camadas sociais)</td><td>Bloco 3</td></tr>
+      <tr><td>Religião egípcia, mumificação e Livro dos Mortos</td><td>Bloco 4</td></tr>
+      <tr><td>Núbia: terra do ouro e relação com o Egito</td><td>Bloco 5</td></tr>
+      <tr><td>Reino de Kush, faraós negros e candaces</td><td>Bloco 6</td></tr>
+      <tr><td>China: rios, dinastias e Confúcio</td><td>Bloco 7</td></tr>
+      <tr><td>Sociedade chinesa e suas invenções</td><td>Bloco 8</td></tr>
+      <tr><td>Índia: Harappa, Mohenjo-Daro e sistema de castas</td><td>Bloco 9</td></tr>
+      <tr><td>Religiões indianas: hinduísmo e budismo</td><td>Bloco 10</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pegadinhas" id="pegadinhasBox" style="display:none;">
+  <h3>⚠️ 10 PEGADINHAS QUE CAEM NA PROVA</h3>
+  <ol>
+    <li><strong>Egito é na ÁFRICA</strong>, não no Oriente Médio nem na Ásia. Esse é um erro clássico! O continente é africano.</li>
+    <li><strong>Teocracia</strong> significa governo ligado à religião ("teo" = divino + "cracia" = poder). Não confunda com democracia ou monarquia.</li>
+    <li>Os <strong>egípcios eram politeístas</strong> (vários deuses), e seus deuses tinham forma humana E animal ao mesmo tempo — isso se chama <strong>antropozoomorfismo</strong>, palavra grande mas que cai muito.</li>
+    <li>Na sociedade egípcia, <strong>camponeses NÃO eram escravos</strong>. Eram chamados de <em>felás</em> e formavam a maior parte da população livre, mas pagavam impostos pesados ao faraó.</li>
+    <li><strong>Núbia ≠ Egito</strong>. A Núbia era uma região africana ao sul do Egito (atual Sudão), com sua própria civilização. O Egito até dominou a Núbia em algum momento, mas eram povos diferentes.</li>
+    <li>Os <strong>faraós negros</strong> eram líderes da Núbia (Reino de Kush), não do Egito original. Eles chegaram a conquistar o Egito e formaram a XXV dinastia egípcia.</li>
+    <li>Na Núbia, <strong>escravizados podiam se integrar à sociedade</strong> e até alcançar cargos importantes — diferente do que acontecia em outras civilizações antigas.</li>
+    <li>A <strong>Muralha da China</strong> não foi feita para enfeitar — foi construída para conter invasões dos povos do norte. A construção começou na Dinastia Qin.</li>
+    <li>O <strong>sistema de castas indiano</strong> tem 4 grupos principais (brâmanes, xátrias, vaixás, sudras) MAIS os <em>dalits</em> ou intocáveis, que ficavam de fora. Não esqueça dos dalits!</li>
+    <li>Cuidado com <strong>hinduísmo e budismo</strong>: o budismo surgiu na Índia (com Buda/Sidarta Gautama no século VI a.C.), mas é muito praticado na China. Hinduísmo é a religião dominante na Índia.</li>
+  </ol>
+</div>
+
+<div class="resumo-final" id="resumoFinal">
+  <h3>🏆 PARABÉNS! Jornada concluída!</h3>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--tinta-suave);margin-top:6px;">Você desvendou os mistérios das quatro grandes civilizações.</p>
+  <div class="resumo-stats">
+    <div class="stat-box"><div class="num" id="statAcertei">0</div><div class="label">Acertei</div></div>
+    <div class="stat-box"><div class="num" id="statRevisar">0</div><div class="label">Preciso revisar</div></div>
+    <div class="stat-box"><div class="num" id="statTotal">0/10</div><div class="label">Blocos feitos</div></div>
+  </div>
+  <p style="margin-top:14px;font-size:13px;color:var(--cinza);">💡 Agora siga para o <strong>Quiz</strong> para testar o que aprendeu!</p>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'historia_cap5_6_leitura_guiada_v1';
+
+const BLOCOS = [
+  {
+    id:1,
+    titulo:'O Egito e o rio Nilo',
+    meta:'Localização e importância do Nilo',
+    texto:`<p>O <strong>Egito antigo</strong> ficava no continente <strong>africano</strong>, e essa é uma das informações mais importantes do capítulo. Muita gente pensa que o Egito é no Oriente Médio, mas não — ele está na África, embora seja um país muito próximo da Ásia. Toda a região onde os antigos egípcios viviam era praticamente um deserto enorme, o Deserto do Saara. Sem água, ninguém consegue plantar, criar animais ou viver em comunidade. Foi aí que entrou o herói dessa história: o <strong>rio Nilo</strong>.</p>
+    <p>O Nilo é um dos maiores rios do mundo. Ele nasce no interior da África e deságua no mar Mediterrâneo, formando uma <em>foz em delta</em> (um formato triangular). Mas o que tornou esse rio tão especial não foi só o tamanho — foi o seu <strong>regime de cheias</strong>. De julho a setembro, o Nilo enchia e transbordava, cobrindo as margens com água e <em>sedimentos</em> (uma espécie de terra rica em nutrientes). Quando a água baixava, em novembro, o solo ficava super fértil, perfeito para plantar.</p>
+    <p>Os egípcios não sabiam de onde vinha tanta água. Como nas terras deles quase não chovia, eles achavam que as cheias eram um <strong>presente dos deuses</strong>. Por isso, o Nilo era considerado sagrado. O historiador grego Heródoto disse uma frase famosa: "O Egito é um presente do Nilo." Ele tinha razão — sem esse rio, não existiria civilização egípcia.</p>`,
+    perguntas:[
+      'Em qual continente fica o Egito? Por que o rio Nilo foi tão importante para a sobrevivência dos egípcios?',
+      'O que era o "regime de cheias" do Nilo e como ele ajudava a agricultura?',
+      'Por que os egípcios consideravam o Nilo um presente dos deuses?'
+    ],
+    respostas:[
+      'O Egito fica no continente AFRICANO. O Nilo foi importante porque a região do Egito era praticamente um deserto, então sem o rio não seria possível plantar alimentos nem se fixar no local. O Nilo garantia água, comida e transporte.',
+      'O regime de cheias era o período em que o rio enchia e transbordava (de julho a setembro), deixando as margens cobertas de sedimentos (uma terra muito rica). Quando a água baixava, o solo ficava muito fértil — perfeito para a agricultura. Os egípcios até dividiam o ano em três períodos: cheias, semeadura e colheita.',
+      'Porque os egípcios não conheciam a nascente do rio nem sabiam por que ele enchia (nas terras deles quase não chovia). Como o Nilo trazia tanta vida e fertilidade, eles associavam isso a um componente divino — algo como um presente dos deuses.'
+    ]
+  },
+  {
+    id:2,
+    titulo:'O faraó e a teocracia',
+    meta:'Unificação do Egito e o poder religioso',
+    texto:`<p>Antes do Egito virar um império poderoso, ele era dividido em dois reinos: o <strong>Alto Egito</strong> (ao sul) e o <strong>Baixo Egito</strong> (ao norte). Cada um tinha sua coroa: branca para o Alto, vermelha para o Baixo. Por volta de <strong>3100 a.C.</strong>, o Alto Egito dominou o Baixo e os dois reinos se uniram. O primeiro faraó dessa unificação foi <strong>Menés</strong>, que passou a usar a "dupla coroa" — símbolo do Egito unificado.</p>
+    <p>O governo do Egito era uma <strong>teocracia</strong>. Essa palavra vem do grego: "teo" significa divino e "cracia" significa poder. Ou seja, teocracia é uma forma de governo ligada à religião. Para os egípcios, o <strong>faraó</strong> não era apenas um rei — ele era considerado a <em>personificação dos deuses na Terra</em>. Era como se fosse um deus vivo!</p>
+    <p>Por isso, os egípcios acreditavam que o faraó tinha poder até para controlar as cheias do Nilo. Eles ofereciam presentes e oferendas para garantir o bem-estar dele, porque, se o faraó estivesse bem, os deuses ficariam felizes e a colheita seria boa. O faraó cobrava impostos dos camponeses, mandava no exército, organizava a produção agrícola e as obras de irrigação. Ele era o chefe de tudo: política, religião e economia.</p>`,
+    perguntas:[
+      'O que aconteceu em 3100 a.C. com o Egito? Quem foi o primeiro faraó?',
+      'O que significa "teocracia"? Por que o Egito era considerado uma teocracia?',
+      'Por que os egípcios acreditavam que o faraó podia controlar as cheias do Nilo?'
+    ],
+    respostas:[
+      'Em 3100 a.C., o Alto Egito dominou o Baixo Egito, unificando os dois reinos em um só império. O primeiro faraó dessa unificação foi MENÉS, que passou a usar a dupla coroa (combinando a coroa branca do Alto Egito e a vermelha do Baixo Egito).',
+      'Teocracia vem do grego "teo" (divino) + "cracia" (poder), ou seja, uma forma de governo ligada à religião. O Egito era teocracia porque o faraó era visto como a personificação dos deuses na Terra — ele era ao mesmo tempo líder político E religioso.',
+      'Porque na religião egípcia o faraó era um deus vivo. Os egípcios acreditavam que oferendas ao faraó manteriam a harmonia com as divindades, e que ele tinha poderes divinos — inclusive o de controlar as cheias do Nilo, que eram essenciais para a agricultura.'
+    ]
+  },
+  {
+    id:3,
+    titulo:'A sociedade egípcia',
+    meta:'Camadas sociais: do faraó aos camponeses',
+    texto:`<p>A sociedade egípcia era organizada como uma <strong>pirâmide</strong> (que coincidência, né?): poucos no topo com muito poder, e muitos na base com pouco poder. Era uma sociedade <strong>hierarquizada e hereditária</strong>, ou seja, se você nascesse pobre, provavelmente morreria pobre — havia <em>pouca mobilidade social</em>.</p>
+    <p>No topo: o <strong>faraó e a família real</strong>. Logo abaixo, a elite: os <strong>nobres</strong> (que assumiam cargos hereditários no governo ou viravam comandantes militares), os <strong>sacerdotes</strong> (responsáveis pelas cerimônias religiosas), o <strong>tjati</strong> (também chamado de vizir, que era o chefe da administração e da justiça) e os <strong>escribas</strong> (os únicos que sabiam ler e escrever — faziam todos os registros do governo).</p>
+    <p>No meio da pirâmide vinham os <strong>soldados, comerciantes e artesãos</strong>. Os soldados podiam até enriquecer lutando em guerras. Os comerciantes trocavam mercadorias. Os artesãos eram especialistas — carpinteiros, escultores, joalheiros, pintores — e produziam peças incríveis para os faraós e os templos.</p>
+    <p>Na base, os <strong>camponeses</strong> (chamados de <em>felás</em>) e os <strong>escravos</strong>. Atenção aqui: <strong>camponeses NÃO eram escravos</strong>! Os camponeses eram livres, mas faziam o trabalho mais duro (plantio, colheita, obras de irrigação) e pagavam impostos pesados ao faraó. Os escravos, em geral, eram prisioneiros de guerra, e trabalhavam em minas, pedreiras ou serviços domésticos.</p>`,
+    perguntas:[
+      'Por que dizemos que a sociedade egípcia era hierarquizada e hereditária?',
+      'Quem eram os tjatis e os escribas? Por que os escribas eram importantes?',
+      'Qual a diferença entre os camponeses (felás) e os escravos no Egito?'
+    ],
+    respostas:[
+      'Hierarquizada porque era dividida em camadas, com poucos no topo (com muito poder) e muitos na base (com pouco poder). Hereditária porque a posição social passava de pai para filho — quem nascia em uma camada, ficava nela a vida toda, sem mobilidade social.',
+      'O TJATI (ou vizir) era o chefe da administração e da justiça, principal auxiliar do faraó para governar o Egito. Os ESCRIBAS eram as poucas pessoas que sabiam ler e escrever no Egito — por isso, eram responsáveis por todos os registros: contagem da colheita, arrecadação de impostos, documentos do governo. Sem eles, nada do governo funcionaria.',
+      'Os CAMPONESES (chamados de felás) eram LIVRES, formavam a maior parte da população e faziam trabalhos pesados (plantio, colheita, irrigação), mas tinham que pagar impostos altos ao faraó. Os ESCRAVOS não eram livres — geralmente eram prisioneiros de guerra e trabalhavam em minas, pedreiras ou serviços domésticos. PEGADINHA: muita gente confunde, mas camponês ≠ escravo!'
+    ]
+  },
+  {
+    id:4,
+    titulo:'Religião egípcia e a vida após a morte',
+    meta:'Politeísmo, mumificação e Livro dos Mortos',
+    texto:`<p>Os antigos egípcios eram <strong>politeístas</strong> — acreditavam em vários deuses ao mesmo tempo. Cada deus representava uma força da natureza: o Sol, a fertilidade, o Nilo, etc. E olha que curioso: os deuses egípcios eram representados de uma forma muito especial, com <em>parte humana e parte animal</em>. Essa forma de representação se chama <strong>antropozoomorfismo</strong> (palavra grande mas que cai na prova!): "antropo" = humano, "zoo" = animal, "morfo" = forma. Ou seja, deuses com forma humana E animal.</p>
+    <p>Os deuses mais importantes eram <strong>Osíris</strong> (deus do mundo dos mortos), <strong>Ísis</strong> (esposa de Osíris) e <strong>Hórus</strong> (filho deles, com cabeça de falcão). Outro deus famoso era <strong>Anúbis</strong>, com cabeça de chacal (um animal parecido com raposa), responsável por conduzir a alma dos mortos para o julgamento.</p>
+    <p>Os egípcios acreditavam que existia <strong>vida após a morte</strong>. Por isso, quando alguém morria, o corpo era preparado para durar para sempre — em um processo chamado <strong>mumificação</strong>. Os órgãos eram retirados, o corpo era coberto com natrão (um tipo de sal) para desidratar, e depois envolvido em faixas de linho. Quanto mais rica a pessoa, mais luxuoso o túmulo. Junto ao corpo, colocavam o <strong>Livro dos Mortos</strong>, um rolo de papiro que servia como guia para a alma no outro mundo.</p>
+    <p>No julgamento da alma, o coração do morto era pesado em uma balança contra a pluma da deusa Maat (deusa da justiça). Se o coração pesasse mais, a alma era devorada por um monstro chamado <em>Ammit</em>!</p>`,
+    perguntas:[
+      'O que significa "politeísmo" e "antropozoomorfismo"? Por que esses dois termos são importantes para entender a religião egípcia?',
+      'Por que os egípcios faziam mumificação? O que era o Livro dos Mortos?',
+      'Quem eram Osíris, Ísis, Hórus e Anúbis? Qual era a função de Anúbis?'
+    ],
+    respostas:[
+      'POLITEÍSMO = crença em vários deuses ao mesmo tempo. ANTROPOZOOMORFISMO = forma de representação dos deuses com parte humana e parte animal ("antropo" = humano, "zoo" = animal, "morfo" = forma). Esses dois termos definem a religião egípcia: eles tinham muitos deuses, e esses deuses não eram apenas humanos nem apenas animais — eram uma mistura.',
+      'Os egípcios faziam mumificação porque acreditavam que existia vida após a morte e que, quando a pessoa voltasse à vida, precisaria do corpo intacto. O processo envolvia retirar os órgãos, cobrir o corpo com natrão (sal) para desidratar, e envolver com faixas de linho. O LIVRO DOS MORTOS era um rolo de papiro colocado junto ao corpo mumificado, que funcionava como um guia para a alma no outro mundo.',
+      'OSÍRIS = deus do mundo dos mortos. ÍSIS = esposa de Osíris. HÓRUS = filho deles, representado com cabeça de falcão (todos os faraós descendiam dele). ANÚBIS = deus com cabeça de chacal (parecido com raposa). A função de Anúbis era conduzir a alma dos mortos para o julgamento, onde o coração era pesado contra a pluma da deusa Maat.'
+    ]
+  },
+  {
+    id:5,
+    titulo:'Núbia: a terra do ouro',
+    meta:'Localização, economia e relação com o Egito',
+    texto:`<p>Agora vamos sair do Egito e descer um pouquinho ao sul, ainda na África. Lá ficava a <strong>Núbia</strong>, uma região que hoje corresponde ao território do Sudão. O nome "Núbia" significa <em>"terra do ouro"</em>, porque a região era riquíssima em ouro, cobre, ferro e pedras preciosas como ametista, turquesa e rubi. Também tinham marfim (das presas de hipopótamo e elefante), usado para fazer joias e enfeites.</p>
+    <p>Assim como o Egito, a Núbia também dependia do <strong>rio Nilo</strong> para sobreviver. Lá perto ficava o Deserto do Saara, então sem o Nilo não daria para plantar nem criar animais. Os núbios criavam cavalos, ovelhas, jumentos e cabras, e plantavam trigo, cevada, pepino, melão e sorgo (uma planta parecida com o milho). O Nilo também servia como rota de transporte, facilitando o comércio entre os povos africanos.</p>
+    <p>Por ser uma região riquíssima e bem localizada, a Núbia era cobiçada pelo Egito. Por volta de <strong>2600 a.C.</strong>, o Egito conquistou a Núbia. Mas em 1750 a.C., um povo chamado <em>hicso</em> invadiu o Egito, e os egípcios precisaram defender seu próprio território — então perderam o controle da Núbia.</p>
+    <p>Apesar dos conflitos, o contato entre egípcios e núbios permitiu trocas culturais. Muitos deuses egípcios também eram cultuados na Núbia, e até hoje vemos a semelhança nas pirâmides e nos templos das duas regiões.</p>
+    <p>Uma característica importante: na Núbia, <strong>os escravizados podiam se integrar à sociedade</strong> e até alcançar cargos importantes na política — algo bem diferente do que acontecia em outras civilizações antigas. Mas isso não significa que não havia desigualdade social.</p>`,
+    perguntas:[
+      'O que significa o nome "Núbia"? Por que essa região era tão rica?',
+      'Como era a relação entre o Egito e a Núbia? Por que o Egito queria dominar a Núbia?',
+      'O que tinha de diferente sobre a escravidão na Núbia em comparação com outras civilizações antigas?'
+    ],
+    respostas:[
+      'NÚBIA significa "terra do ouro". A região era riquíssima em ouro, cobre, ferro e pedras preciosas como ametista, turquesa, granito, berilo e rubi. Também produzia óleos e marfim (presas de hipopótamo e elefante) usado em joias e enfeites.',
+      'A relação foi de conflito e dominação. O Egito queria dominar a Núbia por causa das riquezas naturais e da localização estratégica (era ali que aconteciam trocas comerciais entre povos africanos e civilizações do Mediterrâneo). Por volta de 2600 a.C., o Egito ocupou a Núbia. O controle foi perdido e retomado várias vezes ao longo dos séculos.',
+      'Na Núbia, os escravizados PODIAM se integrar à sociedade e alcançar posições importantes na política e administração. Em outras civilizações antigas, isso geralmente não acontecia — escravo era escravo para sempre. Mas atenção: isso não significa que não existia desigualdade social na Núbia.'
+    ]
+  },
+  {
+    id:6,
+    titulo:'Reino de Kush, faraós negros e candaces',
+    meta:'Kush, Méroe, líderes e mulheres importantes',
+    texto:`<p>Dentro da Núbia, surgiu um reino importantíssimo: o <strong>Reino de Kush</strong>. Foi formado pelos <em>cuxitas</em>, um dos povos que viviam ali. A primeira capital foi Kerma, depois Napata, e por fim Méroe (perto do Mar Vermelho, o que facilitou o comércio com egípcios, chineses e indianos).</p>
+    <p>Entre os séculos XVI a.C. e XI a.C., os egípcios dominaram o Reino de Kush. Mas os cuxitas deram a volta por cima: entre os séculos VIII a.C. e VII a.C., eles invadiram e controlaram o Egito! Os líderes da Núbia ficaram conhecidos como <strong>faraós negros</strong> e fundaram a <em>XXV dinastia egípcia</em>. Foi um momento histórico — africanos negros governando o Egito.</p>
+    <p>Esse domínio não durou muito porque a Assíria (povo guerreiro) invadiu e expulsou os núbios. Os cuxitas então transferiram a capital para Méroe.</p>
+    <p>As mulheres tinham papel importante na sociedade núbia. As <strong>rainhas-mães</strong> eram chamadas de <strong>candaces</strong> (esse termo cai bastante!). Elas eram matriarcas da realeza e ocupavam funções de liderança no governo de Méroe — podiam ser administradoras, militares, religiosas ou gerenciar o comércio e as relações com outros reinos. Mostravam poder usando joias e adornos. Algumas mulheres também eram <strong>sacerdotisas</strong>, mas para isso não podiam se casar, pois eram consideradas "esposas do deus Amon".</p>
+    <p>Mais tarde, no século I d.C., surgiu outro grande império africano: o <strong>Reino de Axum</strong>, na atual Etiópia. Em 335 d.C., os axumitas invadiram Méroe e acabaram com o Reino de Kush. No século IV, o rei Ezana se converteu ao cristianismo, transformando Axum em um império cristão.</p>`,
+    perguntas:[
+      'Quem foram os faraós negros? Em qual dinastia egípcia eles entraram para a história?',
+      'Quem eram as candaces? Que cargos elas podiam ocupar?',
+      'O que foi o Reino de Axum? O que aconteceu com o Reino de Kush?'
+    ],
+    respostas:[
+      'Os FARAÓS NEGROS foram os líderes da Núbia (Reino de Kush) que conquistaram o Egito entre os séculos VIII a.C. e VII a.C. Eles fundaram a XXV DINASTIA EGÍPCIA, que ficou conhecida como a "dinastia dos faraós negros". Foi um momento em que africanos negros governaram o Egito.',
+      'As CANDACES eram as rainhas-mães, matriarcas da realeza núbia. Recebiam o título de candace ao assumir funções de liderança no governo de Méroe. Podiam ocupar cargos administrativos, militares, religiosos, ou ainda gerenciar o comércio e as relações com outros reinos. Mostravam seu poder usando joias e adornos.',
+      'O REINO DE AXUM foi um grande império africano que surgiu por volta do século I d.C., na região onde hoje é a Etiópia. Em 335 d.C., os axumitas invadiram Méroe (capital do Reino de Kush) e acabaram com o império cuxita. Mais tarde, no século IV, o rei Ezana se converteu ao cristianismo e transformou Axum em um império cristão.'
+    ]
+  },
+  {
+    id:7,
+    titulo:'A civilização chinesa: rios e dinastias',
+    meta:'Os três rios, as principais dinastias e Confúcio',
+    texto:`<p>Agora vamos para a Ásia! A civilização chinesa se desenvolveu ao longo de <strong>três rios principais</strong>: o <strong>Huang Ho</strong> (rio Amarelo), o <strong>Yang-tsé</strong> (rio Azul) e o <strong>Si-kiang</strong> (rio Vermelho). Decorar os três rios e suas cores ajuda muito na prova!</p>
+    <p>A história da China é dividida em <strong>dinastias</strong>, que são os períodos em que governantes de uma mesma família ficaram no poder. As principais foram:</p>
+    <p>• <strong>Xia</strong> (a primeira, com poucos registros)<br>
+    • <strong>Shang</strong> (cidades-Estado, agricultura, caça)<br>
+    • <strong>Zhou</strong> (governantes distribuíam terras a famílias nobres para conquistar aliados, dividindo o território em sete principados)<br>
+    • <strong>Qin</strong> (o rei Qin Shi Huang Di se autoproclamou imperador, diminuiu o poder dos nobres e iniciou a construção da <em>Muralha da China</em> para conter invasões dos povos do norte)<br>
+    • <strong>Han</strong> (adotou as ideias do filósofo Confúcio como doutrina oficial, incentivou as artes e a filosofia)</p>
+    <p>Sobre <strong>Confúcio</strong> (551 a.C. - 479 a.C.): foi o filósofo chinês mais famoso. Suas palavras eram vistas pelos chineses ao mesmo tempo como filosofia e religião — esse pensamento se chama <em>confucionismo</em>. Confúcio dizia que <strong>não existem deuses</strong>, portanto não deveriam existir templos religiosos. A harmonia do mundo deveria ser alcançada por meio da família, liderada pelos governantes. Para atingir a perfeição, era preciso ser sincero, ter moderação, exercer a justiça e a fidelidade.</p>`,
+    perguntas:[
+      'Quais são os três principais rios da China e suas cores?',
+      'Por que a Muralha da China foi construída? Em qual dinastia ela começou?',
+      'Quem foi Confúcio e o que ele pregava?'
+    ],
+    respostas:[
+      'Os três principais rios da China são: HUANG HO (rio Amarelo), YANG-TSÉ (rio Azul) e SI-KIANG (rio Vermelho). A civilização chinesa se desenvolveu ao longo desses três rios.',
+      'A MURALHA DA CHINA foi construída para CONTER AS INVASÕES DOS POVOS DO NORTE. A construção começou na DINASTIA QIN, quando o imperador Qin Shi Huang Di expandiu o território chinês e mandou erguer essa enorme obra de defesa.',
+      'CONFÚCIO foi o filósofo chinês mais famoso (viveu entre 551 a.C. e 479 a.C.). Suas ideias eram vistas como filosofia E religião ao mesmo tempo (confucionismo). Ele pregava que NÃO existem deuses, portanto não precisava de templos religiosos. A harmonia do mundo deveria vir da família, liderada pelos governantes. Para atingir a perfeição era preciso ser sincero, ter moderação, exercer justiça e fidelidade.'
+    ]
+  },
+  {
+    id:8,
+    titulo:'Como os chineses viviam',
+    meta:'Sociedade, educação, invenções e Rota da Seda',
+    texto:`<p>A sociedade chinesa era dividida em <strong>classes sociais</strong>. No topo, o <strong>imperador</strong> (considerado o "filho do céu") e sua família. Logo abaixo, vinham os <strong>letrados</strong> (que estudavam e organizavam a sociedade), depois os <strong>camponeses</strong> (que produziam os alimentos), em seguida os <strong>artesãos</strong> e, por último, os <strong>comerciantes</strong> (vistos como os menos valorizados porque lucravam do trabalho dos outros).</p>
+    <p>A <strong>educação</strong> era muito valorizada. Já existiam escolas públicas e centros de estudos avançados (parecidos com nossas universidades). Quem tinha dinheiro contratava tutores em casa. Mas para as mulheres, a situação era diferente: durante a Dinastia Han, a escola era só para meninos, e a sociedade chinesa era <em>patriarcal</em> (as mulheres deviam obediência ao pai e ao marido).</p>
+    <p>Os chineses foram responsáveis por <strong>muitas invenções</strong> que usamos até hoje! Eles inventaram a pólvora, o sismógrafo, a bússola, o papel (sim, o papel deste livro!), o dominó e o sorvete. Na medicina, criaram a <strong>acupuntura</strong> (técnica de agulhas para equilibrar o corpo). Também desenvolveram o <em>tai chi chuan</em>, uma arte marcial que equilibra corpo e mente, praticada até hoje. E aperfeiçoaram o <strong>ábaco</strong> (chamavam de <em>suanpan</em>), um instrumento antigo para fazer contas matemáticas.</p>
+    <p>Curiosidade: os chineses comem com <strong>hashi</strong> (também chamado de kuàizi), que segundo a lenda surgiu quando um rapaz usou gravetos para não se queimar com comida quente.</p>
+    <p>Por fim, a <strong>Rota da Seda</strong> foi uma das mais conhecidas rotas comerciais da Antiguidade. Ligava o Extremo Oriente (China) ao continente europeu, passando pela Ásia do Sul. Por ela, mercadorias e culturas se misturavam entre Oriente e Ocidente.</p>`,
+    perguntas:[
+      'Como era dividida a sociedade chinesa? Por que os comerciantes eram os menos valorizados?',
+      'Cite pelo menos 4 invenções chinesas que usamos até hoje. O que era o tai chi chuan?',
+      'O que foi a Rota da Seda e qual era sua importância?'
+    ],
+    respostas:[
+      'A sociedade chinesa era dividida em classes: 1) Imperador (e família real) — chamado de "filho do céu"; 2) Letrados (estudavam e organizavam a sociedade); 3) Camponeses (produziam alimentos); 4) Artesãos; 5) Comerciantes (na base). Os COMERCIANTES eram os menos valorizados porque lucravam do trabalho produzido pelas outras pessoas — não criavam nem produziam, apenas vendiam o que outros faziam.',
+      'INVENÇÕES CHINESAS: pólvora, sismógrafo, bússola, papel, dominó, sorvete, acupuntura, e o aperfeiçoamento do ábaco (chamado de suanpan). O TAI CHI CHUAN é uma arte marcial chinesa que promove o equilíbrio entre o corpo e a mente, e é praticada até hoje no mundo todo.',
+      'A ROTA DA SEDA foi uma das mais conhecidas rotas comerciais da Antiguidade. Ela traçava vários caminhos ligando o EXTREMO ORIENTE (China) ao CONTINENTE EUROPEU, passando pela Ásia do Sul. Sua importância foi permitir trocas comerciais E TROCAS CULTURAIS entre povos do Oriente e do Ocidente — não só mercadorias circulavam por ela, mas também conhecimentos, costumes e religiões.'
+    ]
+  },
+  {
+    id:9,
+    titulo:'Civilização indiana: castas e cidades antigas',
+    meta:'Harappa, Mohenjo-Daro e o sistema de castas',
+    texto:`<p>Há cerca de 7 mil anos, várias civilizações se instalaram no vale do <strong>rio Indo</strong> (na região onde hoje fica o Paquistão e parte da Índia). Os <em>arianos</em> foram um desses povos. Por volta de <strong>2500 a.C.</strong>, surgiram cidades-Estado bem organizadas, como <strong>Harappa</strong> e <strong>Mohenjo-Daro</strong>.</p>
+    <p>Como a maioria dos povos antigos, os indianos viviam da agricultura e canalizavam as águas dos rios para o plantio. Entre 1800 a.C. e 1500 a.C., os arianos se juntaram aos nativos e formaram uma nova civilização, principalmente dedicada ao trabalho no campo.</p>
+    <p>Essa civilização era dividida em <strong>castas</strong>, um sistema social rígido baseado na crença da <em>reencarnação</em>. Para eles, a casta em que você nascia era resultado das suas ações em vidas passadas — então ninguém podia mudar de casta durante a vida. As castas eram baseadas nos <strong>Vedas</strong>, livros sagrados escritos em sânscrito.</p>
+    <p>As <strong>quatro castas principais</strong> eram:</p>
+    <p>• <strong>Brâmanes</strong> — sacerdotes (os mais importantes)<br>
+    • <strong>Xátrias</strong> — nobres guerreiros<br>
+    • <strong>Vaixás</strong> — agricultores, artesãos e comerciantes<br>
+    • <strong>Sudras</strong> — trabalhadores servis</p>
+    <p>E havia ainda os <strong>dalits</strong> (também chamados de <em>intocáveis</em>) — pessoas que não se encaixavam em nenhuma casta porque eram consideradas muito inferiores. Os dalits eram excluídos da sociedade, não tinham direitos, nem podiam tocar em pessoas de outras castas. Trabalhavam em serviços considerados impuros, como limpar esgotos.</p>
+    <p>Hoje em dia, o sistema de castas é proibido por lei na Índia — perante a lei, todos são iguais. Mas, na prática, ainda existe muito preconceito e desigualdade no país.</p>`,
+    perguntas:[
+      'Quais foram as primeiras cidades-Estado da civilização indiana? Por volta de que ano elas surgiram?',
+      'Como funcionava o sistema de castas? Por que ninguém podia mudar de casta?',
+      'Quais eram as quatro castas principais? O que eram os dalits?'
+    ],
+    respostas:[
+      'As primeiras cidades-Estado da civilização indiana foram HARAPPA e MOHENJO-DARO. Elas surgiram por volta de 2500 a.C., no vale do rio Indo (atual Paquistão e parte da Índia).',
+      'O sistema de castas era uma divisão social rígida, baseada nos Vedas (livros sagrados indianos escritos em sânscrito). As castas estavam associadas à crença da REENCARNAÇÃO: para os indianos, a casta em que você nascia era resultado das suas ações em vidas passadas. Por isso, NINGUÉM PODIA MUDAR DE CASTA durante a vida — quem nascia em uma casta morria nela.',
+      'As QUATRO CASTAS PRINCIPAIS eram: 1) BRÂMANES (sacerdotes — os mais importantes); 2) XÁTRIAS (nobres guerreiros); 3) VAIXÁS (agricultores, artesãos e comerciantes); 4) SUDRAS (trabalhadores servis). Os DALITS (também chamados de intocáveis) eram pessoas que ficavam FORA do sistema de castas, consideradas muito inferiores. Eram excluídos, não tinham direitos, ninguém podia tocá-los, e trabalhavam em serviços considerados impuros como limpar esgotos.'
+    ]
+  },
+  {
+    id:10,
+    titulo:'Religiões indianas: hinduísmo e budismo',
+    meta:'As duas grandes religiões da Índia antiga',
+    texto:`<p>A civilização indiana é muito religiosa e cultua várias divindades. A <strong>trindade sagrada hindu</strong> é formada por três deuses principais: <strong>Brahma</strong> (o criador do Universo), <strong>Vishnu</strong> (o conservador) e <strong>Shiva</strong> (o destruidor). Além deles, existem outros seres divinos, como Indra, Krishna e Durga.</p>
+    <p>A maioria dos indianos segue o <strong>hinduísmo</strong>. Eles acreditam em vidas passadas e em algo chamado <strong>carma</strong> — que é o resultado das ações que tomamos em vidas anteriores. Para se libertar do carma, é preciso aceitar o sofrimento, fazer orações e praticar a meditação.</p>
+    <p>Os hindus consideram certos lugares e animais como sagrados — por exemplo, a <strong>vaca</strong>, cujo leite e urina são usados em rituais religiosos. As águas do <strong>rio Ganges</strong>, mesmo poluídas, também são consideradas sagradas. Por isso, os indianos tomam banho e fazem rituais de purificação no rio.</p>
+    <p>A outra grande religião indiana é o <strong>budismo</strong>. Atenção: o budismo NASCEU NA ÍNDIA, mas é muito praticado na China também! Foi fundado no século VI a.C. por <strong>Sidarta Gautama, o Buda</strong>, um príncipe que renunciou ao trono para buscar soluções para o sofrimento humano.</p>
+    <p>O budismo é diferente do hinduísmo porque rompe com a tradição das castas: para os budistas, <strong>todas as pessoas podem se libertar das angústias</strong>, inclusive os membros das castas inferiores. Os budistas acreditam que podemos reencarnar muitas vezes, e que a meditação é necessária para alcançar o <strong>nirvana</strong> — o estado de paz, pureza e libertação total.</p>`,
+    perguntas:[
+      'Quem são os três deuses da trindade hindu? Qual a função de cada um?',
+      'O que é o carma? Por que os hindus consideram a vaca e o rio Ganges sagrados?',
+      'Quem fundou o budismo? Qual a principal diferença entre o budismo e o hinduísmo em relação às castas?'
+    ],
+    respostas:[
+      'A trindade sagrada hindu é formada por: BRAHMA = o CRIADOR do Universo; VISHNU = o CONSERVADOR (preserva o mundo); SHIVA = o DESTRUIDOR. Atenção: esses três se relacionam — Brahma cria, Vishnu mantém e Shiva destrói para que tudo possa renascer.',
+      'CARMA é o resultado das ações que uma pessoa tomou em vidas anteriores. Para os hindus, cada pessoa carrega seu carma e precisa se libertar dele por meio de aceitação do sofrimento, orações e meditação. A VACA é sagrada porque seu leite e urina são usados em rituais religiosos. O RIO GANGES é sagrado mesmo sendo poluído — os indianos tomam banho e fazem rituais de purificação nele.',
+      'O budismo foi fundado por SIDARTA GAUTAMA, conhecido como BUDA, no século VI a.C. Ele era um príncipe que abandonou o trono para buscar soluções para o sofrimento humano. A principal diferença em relação ao hinduísmo é que o BUDISMO ROMPE COM A TRADIÇÃO DAS CASTAS — para os budistas, todas as pessoas podem se libertar das angústias e alcançar o nirvana (estado de paz, pureza e libertação), incluindo os membros das castas inferiores.'
+    ]
+  }
+];
+
+let estado = {
+  blocoAtual: 1,
+  respostas: {},
+  conferidos: {},
+  autoaval: {},
+  ultimoSave: null
+};
+
+function carregar() {
+  try {
+    const dados = localStorage.getItem(STORAGE_KEY);
+    if (dados) estado = JSON.parse(dados);
+  } catch(e) {}
+}
+
+function salvar() {
+  estado.ultimoSave = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  atualizarStatus();
+}
+
+function atualizarStatus() {
+  const el = document.getElementById('saveStatus');
+  if (estado.ultimoSave) {
+    const d = new Date(estado.ultimoSave);
+    el.textContent = `💾 Salvo em ${d.toLocaleString('pt-BR')}`;
+  }
+}
+
+function exportar() {
+  const blob = new Blob([JSON.stringify(estado, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `leitura_guiada_historia_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importar(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      estado = JSON.parse(e.target.result);
+      salvar();
+      renderizar();
+      alert('✅ Progresso importado!');
+    } catch(err) { alert('❌ Arquivo inválido'); }
+  };
+  r.readAsText(file);
+}
+
+function zerar() {
+  if (confirm('Tem certeza que quer zerar tudo? Isso apaga todo o progresso.')) {
+    estado = {blocoAtual:1, respostas:{}, conferidos:{}, autoaval:{}, ultimoSave:null};
+    localStorage.removeItem(STORAGE_KEY);
+    renderizar();
+  }
+}
+
+function renderizar() {
+  const cont = document.getElementById('blocos-container');
+  cont.innerHTML = '';
+  BLOCOS.forEach(b => {
+    const desbloqueado = b.id <= estado.blocoAtual;
+    const feito = estado.conferidos[b.id];
+    const div = document.createElement('div');
+    div.className = 'bloco' + (!desbloqueado ? ' bloqueado' : '') + (feito ? ' feito' : '');
+    div.innerHTML = `
+      <div class="bloco-header">
+        <div class="bloco-numero">${b.id}</div>
+        <div class="bloco-titulo">
+          <h3>${b.titulo}</h3>
+          <div class="meta">${b.meta}</div>
+        </div>
+        <div class="bloco-status">${feito ? '✓' : (desbloqueado ? '○' : '🔒')}</div>
+      </div>
+      <div class="bloco-conteudo">
+        <div class="texto-bloco">${b.texto}</div>
+        ${b.perguntas.map((p,i) => `
+          <div class="pergunta">
+            <div class="pergunta-num">Pergunta ${i+1}</div>
+            <div class="pergunta-texto">${p}</div>
+            <textarea id="r-${b.id}-${i}" placeholder="Escreva sua resposta aqui..." oninput="onInput(${b.id})">${(estado.respostas[b.id]||{})[i]||''}</textarea>
+          </div>
+        `).join('')}
+        <button class="btn-conferir" id="btn-${b.id}" onclick="conferir(${b.id})">🔍 CONFERIR MINHAS RESPOSTAS</button>
+        <div class="respostas-modelo" id="rm-${b.id}">
+          ${b.respostas.map((r,i) => `
+            <div class="resposta-card">
+              <div class="label">✓ Resposta modelo ${i+1}</div>
+              <div class="resp">${r}</div>
+            </div>
+          `).join('')}
+          <div class="autoavaliacao">
+            <div class="pergunta-final">Como você se saiu neste bloco?</div>
+            <div class="botoes">
+              <button class="btn-acertei ${estado.autoaval[b.id]==='acertei'?'selecionado':''}" onclick="avaliar(${b.id},'acertei')">✅ Acertei</button>
+              <button class="btn-revisar ${estado.autoaval[b.id]==='revisar'?'selecionado':''}" onclick="avaliar(${b.id},'revisar')">📚 Preciso revisar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    cont.appendChild(div);
+    if (feito) document.getElementById('rm-'+b.id).classList.add('show');
+  });
+
+  // dots de progresso
+  const dots = document.getElementById('progDots');
+  dots.innerHTML = '';
+  BLOCOS.forEach(b => {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (estado.conferidos[b.id]?' feito':'') + (b.id===estado.blocoAtual && !estado.conferidos[b.id]?' atual':'');
+    d.textContent = b.id;
+    dots.appendChild(d);
+  });
+
+  const feitos = Object.keys(estado.conferidos).length;
+  const pct = Math.round((feitos/BLOCOS.length)*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progPercent').textContent = pct+'%';
+
+  // Verificar se completou todos os blocos
+  if (feitos === BLOCOS.length) {
+    document.getElementById('pegadinhasBox').style.display = 'block';
+    document.getElementById('tabelaCobertura').style.display = 'block';
+    document.getElementById('resumoFinal').classList.add('show');
+    const ac = Object.values(estado.autoaval).filter(v=>v==='acertei').length;
+    const rv = Object.values(estado.autoaval).filter(v=>v==='revisar').length;
+    document.getElementById('statAcertei').textContent = ac;
+    document.getElementById('statRevisar').textContent = rv;
+    document.getElementById('statTotal').textContent = feitos+'/10';
+  }
+
+  // checar botões "conferir"
+  BLOCOS.forEach(b => onInput(b.id));
+}
+
+function onInput(id) {
+  const b = BLOCOS.find(x => x.id===id);
+  if (!b) return;
+  if (!estado.respostas[id]) estado.respostas[id] = {};
+  let todasOk = true;
+  b.perguntas.forEach((_,i) => {
+    const ta = document.getElementById(`r-${id}-${i}`);
+    if (ta) {
+      estado.respostas[id][i] = ta.value;
+      if (ta.value.trim().length < 3) todasOk = false;
+    }
+  });
+  const btn = document.getElementById('btn-'+id);
+  if (btn && !estado.conferidos[id]) {
+    if (todasOk) btn.classList.add('ativo');
+    else btn.classList.remove('ativo');
+  }
+  salvar();
+}
+
+function conferir(id) {
+  const btn = document.getElementById('btn-'+id);
+  if (!btn.classList.contains('ativo')) return;
+  estado.conferidos[id] = true;
+  document.getElementById('rm-'+id).classList.add('show');
+  if (id === estado.blocoAtual && id < BLOCOS.length) {
+    estado.blocoAtual = id + 1;
+  }
+  salvar();
+  renderizar();
+  setTimeout(() => {
+    const next = document.querySelector(`.bloco:nth-child(${id+1})`);
+    if (next) next.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 300);
+}
+
+function avaliar(id, tipo) {
+  estado.autoaval[id] = tipo;
+  salvar();
+  renderizar();
+}
+
+carregar();
+renderizar();
+atualizarStatus();
+</script>
+</body>
+</html>
